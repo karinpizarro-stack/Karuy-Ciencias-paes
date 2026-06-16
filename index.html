@@ -148,318 +148,47 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .lnav-btn:hover{background:var(--verde-glow)}
 .lnav-btn:disabled{opacity:.25;cursor:default}
 .lnav-center{font-size:.78rem;font-weight:800;color:var(--text-dim);text-align:center;flex:1}
-
+/* AUDIO */
+.audio-btn{position:fixed;bottom:64px;right:16px;width:46px;height:46px;border-radius:50%;background:var(--card);border:1.5px solid rgba(5,150,105,.4);color:var(--verde);font-size:1.2rem;cursor:pointer;z-index:190;display:flex;align-items:center;justify-content:center;transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.audio-btn:hover{background:var(--verde-glow)}
+.audio-btn.playing{background:var(--verde-glow);border-color:var(--verde);animation:pulse-border 1s ease-in-out infinite}
 footer{text-align:center;padding:20px 20px 30px;font-size:.82rem;color:#1e4d35}
-/* ═══════════════════════════════
-   RESPONSIVE MÓVIL
-   ═══════════════════════════════ */
-
-/* Wrapper para SVGs grandes — permite scroll horizontal */
-.svg-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(5,150,105,.4) transparent;
-  border-radius: 12px;
-  margin: 12px 0;
-}
-.svg-scroll::-webkit-scrollbar { height: 5px; }
-.svg-scroll::-webkit-scrollbar-thumb { background: rgba(5,150,105,.4); border-radius: 3px; }
-.svg-scroll svg {
-  display: block !important;
-  min-width: 480px;
-  width: 480px !important;
-  margin: 0 !important;
-  border-radius: 0 !important;
-}
-
-/* Clase aplicada por JS en móvil para convertir grids a 1 columna */
-@media (max-width: 700px) {
-  .mob-1col { grid-template-columns: 1fr !important; }
-  .mob-vert { flex-direction: column !important; }
-  .mob-vert > .mob-arrow { display: none !important; }
-  .mob-vert > * { flex: none !important; width: 100% !important; }
-}
-
-@media (max-width: 700px) {
-  /* Contenedor principal */
-  .container { padding: 10px 8px; }
-
-  /* Navegación: scroll horizontal, no wrap */
-  .nav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
-    padding: 4px 0 10px;
-    gap: 5px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    margin: 12px 0 4px;
-  }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav-btn { flex-shrink: 0; font-size: .74rem; padding: 8px 13px; }
-
-  /* Hero */
-  .hero { padding: 40px 10px 16px; }
-  .hero-emoji { font-size: 50px; }
-  .badge { font-size: .74rem; padding: 5px 12px; }
-
-  /* Cabeceras de sección */
-  .h-header { padding: 16px 14px; }
-  .h-header .icon { font-size: 36px; }
-
-  /* Cards */
-  .card { padding: 16px 12px; }
-  .card p, .card li { font-size: .92rem; }
-
-  /* Tablas: scroll horizontal */
-  .weight-table { display: block; overflow-x: auto; }
-
-  /* Org cards: 1 columna */
-  .org-grid { grid-template-columns: 1fr; }
-
-  /* Preguntas PAES */
-  .paes-box { padding: 16px 12px; }
-  .paes-ctx { font-size: .88rem; }
-  .paes-q { font-size: .92rem; }
-  .paes-opt { padding: 13px 12px; }
-  .ol { min-width: 32px; height: 32px; font-size: .8rem; }
-  .ot { font-size: .9rem; }
-
-  /* Mini-ensayo */
-  .timer-box { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; }
-  .timer-display { font-size: 2rem; }
-  .ensayo-q { padding: 14px 12px; }
-  .ensayo-opt { padding: 12px 10px; }
-
-  /* Botones lineales de navegación: más grandes en táctil */
-  .lnav-btn { padding: 14px 20px !important; font-size: 1rem !important; min-height: 48px; }
-  .lnav-center { font-size: .82rem; }
-  .lnav-bar { padding: 10px 12px; }
-
-  /* Botón submit ensayo */
-  .submit-btn { width: 100%; font-size: .95rem !important; padding: 14px !important; }
-
-  /* grid-2 nativo */
-  .grid-2 { grid-template-columns: 1fr; }
-
-  /* Footer */
-  footer { padding: 16px 12px 40px; }
-
-  /* Tip box */
-  .tip-box { padding: 12px 14px; }
-}
-
-/* ═══════════════════════════════════════════════
-   RESPONSIVE MÓVIL — versión 2
-   ═══════════════════════════════════════════════ */
-
-/* Fix fondo gris en iOS: colorear el overscroll area */
-html {
-  background: #071812;
-  overflow-x: hidden;
-  overscroll-behavior-x: none;
-}
-body {
-  overscroll-behavior-x: none;
-}
-
-/* ── Carrusel de paneles (aplicado por JS en móvil) ── */
-.mob-carousel {
-  display: flex !important;
-  flex-direction: row !important;
-  grid-template-columns: none !important;
-  overflow-x: scroll;
-  overflow-y: visible;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;   /* ← evita que el scroll arrastre la página */
-  gap: 0 !important;
-  padding: 0 !important;
-  scrollbar-width: none;
-  border-radius: 12px;
-}
-.mob-carousel::-webkit-scrollbar { display: none; }
-.mob-carousel > * {
-  flex: none !important;
-  width: calc(100vw - 28px) !important;
-  min-width: calc(100vw - 28px) !important;
-  scroll-snap-align: start;
-  box-sizing: border-box;
-  margin: 0 !important;
-}
-/* Espacio entre panels en el carrusel */
-.mob-carousel > *:not(:last-child) {
-  margin-right: 0 !important;
-}
-
-/* Indicadores de puntos del carrusel */
-.mob-dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  margin: 10px 0 4px;
-}
-.mob-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.18);
-  transition: background .25s, transform .25s;
-  cursor: pointer;
-}
-.mob-dot.active {
-  background: #059669;
-  transform: scale(1.3);
-}
-.mob-hint {
-  text-align: center;
-  font-size: .72rem;
-  color: rgba(109,184,146,.6);
-  margin-bottom: 6px;
-  letter-spacing: .04em;
-}
-
-/* ── SVG scroll horizontal sin arrastrar la página ── */
-.svg-wrap {
-  overflow-x: scroll;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;   /* ← contiene el scroll localmente */
-  touch-action: pan-x;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(5,150,105,.35) transparent;
-  border-radius: 12px;
-  margin: 12px 0;
-  background: #071812;
-}
-.svg-wrap::-webkit-scrollbar { height: 4px; }
-.svg-wrap::-webkit-scrollbar-track { background: transparent; }
-.svg-wrap::-webkit-scrollbar-thumb { background: rgba(5,150,105,.4); border-radius: 2px; }
-.svg-wrap svg {
-  display: block !important;
-  min-width: 500px;
-  width: 500px !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
-}
-
-/* Clase para grids multi-col → 1 columna (sin carrusel) */
-.mob-stack { grid-template-columns: 1fr !important; }
-
-/* Pasos horizontales → verticales */
-.mob-vert { flex-direction: column !important; }
-.mob-vert .step-arrow { display: none !important; }
-.mob-vert > * { flex: none !important; width: 100% !important; }
-
-@media (max-width: 680px) {
-  /* Contenedor */
-  .container { padding: 10px 10px 80px; }
-
-  /* Navegación: scroll sin wrap */
-  .nav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    padding: 4px 2px 10px;
-    gap: 5px;
-    margin: 12px 0 4px;
-    scrollbar-width: none;
-  }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav-btn { flex-shrink: 0; font-size: .74rem; padding: 9px 13px; min-height: 40px; }
-
-  /* Hero */
-  .hero { padding: 36px 8px 14px; }
-  .hero-emoji { font-size: 48px; }
-  .badge { font-size: .74rem; }
-
-  /* Cabeceras */
-  .h-header { padding: 16px 12px; }
-  .h-header .icon { font-size: 34px; margin-bottom: 6px; }
-
-  /* Cards */
-  .card { padding: 14px 12px; }
-  .card p, .card li { font-size: .91rem; }
-  .grid-2 { grid-template-columns: 1fr; }
-
-  /* Org grid → 1 col */
-  .org-grid { grid-template-columns: 1fr; }
-
-  /* Tablas → scroll local */
-  .weight-table { display: block; overflow-x: auto; overscroll-behavior-x: contain; }
-
-  /* PAES preguntas */
-  .paes-box { padding: 14px 12px; }
-  .paes-ctx { font-size: .87rem; padding: 10px 11px; }
-  .paes-q { font-size: .91rem; }
-  .paes-opt { padding: 12px 11px; }
-  .ol { min-width: 30px; height: 30px; font-size: .8rem; }
-  .ot { font-size: .88rem; }
-
-  /* Ensayo */
-  .timer-box { flex-direction: column; align-items: flex-start; padding: 12px; gap: 6px; }
-  .timer-display { font-size: 1.9rem; }
-  .ensayo-q { padding: 13px 11px; }
-  .ensayo-opt { padding: 11px 10px; }
-  .submit-btn { width: 100% !important; font-size: .92rem !important; padding: 13px !important; }
-
-  /* Navegación lineal — botones más grandes (táctil) */
-  .lnav-bar { padding: 10px 10px; }
-  .lnav-btn { padding: 13px 18px !important; font-size: .95rem !important; min-height: 48px; }
-
-  /* Tip box */
-  .tip-box { padding: 11px 12px; }
-  /* Nav superior: no sticky en móvil — evita que tape contenido */
-  .nav {
-    position: relative !important;
-    top: auto !important;
-    background: rgba(7,24,18,.95);
-    border-radius: 14px;
-    padding: 8px !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    justify-content: flex-start !important;
-    scrollbar-width: none;
-  }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav-btn {
-    flex-shrink: 0;
-    font-size: .78rem;
-    padding: 9px 14px;
-    min-height: 40px;
-    touch-action: manipulation;
-  }
-  /* Barra inferior más alta y cómoda para el pulgar */
-  .linear-nav {
-    padding: 10px 12px 14px !important;
-    background: rgba(7,24,18,.97) !important;
-  }
-  .lnav-btn {
-    padding: 12px 20px !important;
-    font-size: .92rem !important;
-    min-height: 48px;
-    touch-action: manipulation;
-  }
-  .lnav-center { font-size: .8rem; padding: 0 4px; }
-
-  /* Body: espacio para barra inferior fija */
-  body { padding-bottom: 90px !important; }
-
-  /* Tip box */
-  .tip-box { padding: 10px 12px; }
-
-  /* Ensayo: botones táctiles */
-  .paes-opt, .ensayo-opt {
-    min-height: 52px;
-    touch-action: manipulation;
-  }
-
+html { background:#071812; overflow-x:clip; overscroll-behavior-x:none; }
+body { overflow-x:clip; overscroll-behavior-x:none; }
+.svg-wrap { overflow-x:scroll; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pinch-zoom; scrollbar-width:thin; scrollbar-color:rgba(5,150,105,.35) transparent; border-radius:12px; margin:12px 0; background:#071812; max-width:100%; box-sizing:border-box; }
+.svg-wrap::-webkit-scrollbar { height:4px; }
+.svg-wrap::-webkit-scrollbar-thumb { background:rgba(5,150,105,.4); border-radius:2px; }
+.svg-wrap > svg { display:block !important; min-width:580px; width:580px !important; max-width:none !important; border-radius:0 !important; margin:0 !important; height:auto; }
+.mob-carousel { display:flex !important; flex-direction:row !important; overflow-x:scroll; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; gap:0 !important; padding:0 !important; scrollbar-width:none; border-radius:12px; }
+.mob-carousel::-webkit-scrollbar { display:none; }
+.mob-carousel > * { flex:none !important; width:calc(100vw - 28px) !important; min-width:calc(100vw - 28px) !important; scroll-snap-align:start; box-sizing:border-box; margin:0 !important; }
+.mob-dots { display:flex; justify-content:center; gap:7px; margin:10px 0 4px; }
+.mob-dot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.18); transition:background .25s,transform .25s; cursor:pointer; }
+.mob-dot.active { background:#059669; transform:scale(1.3); }
+.mob-hint { text-align:center; font-size:.72rem; color:rgba(109,184,146,.6); margin-bottom:6px; }
+.mob-stack { grid-template-columns:1fr !important; }
+.mob-stack > * { width:100% !important; }
+.mob-vert { flex-direction:column !important; }
+.mob-vert .step-arrow { display:none !important; }
+.mob-vert > * { flex:none !important; width:100% !important; }
+@media (max-width:680px) {
+  .container { padding:10px 10px 80px; }
+  .nav { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; padding:4px 2px 10px; gap:5px; margin:12px 0 4px; scrollbar-width:none; position:relative !important; top:auto !important; background:rgba(7,24,18,.95); border-radius:14px; padding:8px !important; }
+  .nav::-webkit-scrollbar { display:none; }
+  .nav-btn { flex-shrink:0; font-size:.74rem; padding:9px 13px; min-height:40px; touch-action:manipulation; }
+  .hero { padding:36px 8px 14px; }
+  .hero-emoji { font-size:48px; }
+  .card { padding:14px 12px; }
+  .grid-2 { grid-template-columns:1fr; }
+  .org-grid { grid-template-columns:1fr; }
+  .paes-box { padding:14px 12px; }
+  .paes-opt { padding:12px 11px; min-height:52px; touch-action:manipulation; }
+  .ol { min-width:30px; height:30px; font-size:.8rem; }
+  .lnav-btn { padding:13px 18px !important; font-size:.95rem !important; min-height:48px; }
+  .submit-btn { width:100% !important; padding:13px !important; }
+  [style*="40px 148px 1fr"] { grid-template-columns:36px 1fr !important; }
+  [style*="40px 148px 1fr"] > *:nth-child(2) { grid-column:2; grid-row:1; max-height:80px; }
+  [style*="40px 148px 1fr"] > *:nth-child(3) { grid-column:1 / -1; grid-row:2; }
 }
 
 </style>
@@ -738,7 +467,53 @@ body {
 </div>
   <div class="card">
     <p class="card-title cel">📦 Organelos y sus funciones</p>
-
+    <div style="background:#071812;border-radius:12px;padding:14px;margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-family:'Nunito',sans-serif">
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #c084fc">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#c084fc;margin-bottom:3px">Núcleo</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Contiene el ADN lineal dentro de membrana nuclear. Centro de control de la célula.</div>
+    <div style="font-size:11px;color:#a78bfa;margin-top:5px;font-weight:700">⭐ Muy evaluado</div>
+  </div>
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #34d399">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#34d399;margin-bottom:3px">Mitocondria</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Produce ATP por respiración celular. "Central energética". Doble membrana.</div>
+    <div style="font-size:11px;color:#4ade80;margin-top:5px;font-weight:700">⭐ Muy evaluado</div>
+  </div>
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #f59e0b">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#f59e0b;margin-bottom:3px">RE rugoso</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Síntesis de proteínas. Tiene ribosomas adosados. Conectado al núcleo.</div>
+    <div style="font-size:11px;color:#fbbf24;margin-top:5px;font-weight:700">⭐ Evaluado</div>
+  </div>
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #06b6d4">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#06b6d4;margin-bottom:3px">Ap. de Golgi</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Modifica, empaqueta y distribuye proteínas. "Sistema postal de la célula".</div>
+    <div style="font-size:11px;color:#38bdf8;margin-top:5px;font-weight:700">⭐ Muy evaluado</div>
+  </div>
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #f87171">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#f87171;margin-bottom:3px">Lisosoma</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Digestión celular con enzimas hidrolíticas. Solo en células <strong style="color:#e6fdf0">animales</strong>.</div>
+    <div style="font-size:11px;color:#fca5a5;margin-top:5px;font-weight:700">Solo en animal</div>
+  </div>
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #86efac">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#86efac;margin-bottom:3px">Ribosoma</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Síntesis de proteínas. Único organelo presente en <strong style="color:#e6fdf0">procariontes y eucariontes</strong>.</div>
+    <div style="font-size:11px;color:#4ade80;margin-top:5px;font-weight:700">⭐ En ambos tipos</div>
+  </div>
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #4ade80">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#4ade80;margin-bottom:3px">Cloroplasto</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Fotosíntesis. Solo en <strong style="color:#e6fdf0">plantas y algas</strong>. Contiene clorofila. Doble membrana.</div>
+    <div style="font-size:11px;color:#86efac;margin-top:5px;font-weight:700">Solo en vegetal</div>
+  </div>
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #818cf8">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#818cf8;margin-bottom:3px">Vacuola</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Almacenamiento. En vegetal: <strong style="color:#e6fdf0">grande y central</strong>, da turgencia y soporte.</div>
+    <div style="font-size:11px;color:#a5b4fc;margin-top:5px;font-weight:700">Grande: solo vegetal</div>
+  </div>
+  <div style="background:#0d2218;border-radius:10px;padding:10px 12px;border-left:3px solid #38bdf8">
+    <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#38bdf8;margin-bottom:3px">RE liso</div>
+    <div style="font-size:12px;color:#6db892;line-height:1.5">Síntesis de lípidos y hormonas esteroideas. Destoxificación en el hígado.</div>
+    <div style="font-size:11px;color:#67e8f9;margin-top:5px;font-weight:700">Hormonas y lípidos</div>
+  </div>
+</div>
     <div class="org-grid">
       <div class="org-card" style="border-color:var(--c-cel)"><div class="org-name" style="color:var(--c-cel)">Núcleo</div><div class="org-fn">Contiene el ADN. Centro de control. Tiene nucléolo que fabrica ARNr.</div><div class="org-paes">⭐ Muy evaluado</div></div>
       <div class="org-card" style="border-color:#f59e0b"><div class="org-name" style="color:#f59e0b">Mitocondria</div><div class="org-fn">Respiración celular → produce ATP. "Central energética". Doble membrana.</div><div class="org-paes">⭐ Muy evaluado</div></div>
@@ -778,17 +553,9 @@ body {
     <div class="paes-fb" id="qcel-fb"></div>
   </div>
   <!-- P2 PAES 2025 placeholder -->
-  <div class="paes-box">
-    <div class="paes-tag cel">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología · Forma 153 · Pregunta 55</div>
-    <div class="paes-ctx">Algunos parásitos intracelulares permanecen dentro de los compartimentos de las células eucariontes. Estos patógenos han desarrollado mecanismos de manipulación molecular, modificando y aprovechando algunos procesos de síntesis de la célula parasitada que facilitan su proliferación.</div>
-    <p class="paes-q">Basándose en estos antecedentes, ¿qué organelos participarían directamente en la <strong>producción de proteínas</strong> de un parásito intracelular?</p>
-    <div class="paes-opts" id="qcel2">
-      <div class="paes-opt" onclick="ans('qcel2','A')"><div class="ol">A</div><div class="ot">Retículo endoplasmático liso y lisosomas.</div></div>
-      <div class="paes-opt" onclick="ans('qcel2','B')"><div class="ol">B</div><div class="ot">Retículo endoplasmático liso y mitocondrias.</div></div>
-      <div class="paes-opt" onclick="ans('qcel2','C')"><div class="ol">C</div><div class="ot">Retículo endoplasmático rugoso y peroxisomas.</div></div>
-      <div class="paes-opt" onclick="ans('qcel2','D')"><div class="ol">D</div><div class="ot">Retículo endoplasmático rugoso y complejo de Golgi.</div></div>
-    </div>
-    <div class="paes-fb" id="qcel2-fb"></div>
+  <div class="paes-ph">
+    <div class="paes-ph-tag">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología Módulo Común · Forma 153</div>
+    <div class="paes-ph-body"><strong>⚠️ Insertar aquí la pregunta real de PAES diciembre 2024 (Admisión 2025) sobre La Célula</strong><br>Verificar enunciado, alternativas y respuesta correcta contra el clavijero oficial (Forma 153).<br><span style="font-size:.77rem;opacity:.6">Pendiente — requiere acceso al PDF de la prueba original</span></div>
   </div>
   <!-- P3 IA -->
   <div class="paes-box">
@@ -825,7 +592,7 @@ body {
     <h2 class="sn">Sistema Nervioso</h2>
     <p>Neurona, impulso nervioso, sinapsis, arco reflejo y cuidados del sistema nervioso.</p>
   </div>
-  <svg width="100%" viewBox="0 0 680 280" style="display:block;margin:12px 0;border-radius:12px">
+  <div class="svg-wrap"><svg width="100%" viewBox="0 0 680 280" style="display:block;margin:12px 0;border-radius:12px">
 <defs><marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect width="680" height="280" fill="#071812" rx="12"/>
 <!-- Dendritas -->
@@ -881,7 +648,7 @@ body {
 <line x1="568" y1="133" x2="626" y2="155" stroke="rgba(255,255,255,0.2)" stroke-width="0.5" stroke-dasharray="3 3"/>
 <text x="636" y="151" text-anchor="middle" style="font-family:'Nunito',sans-serif;font-size:11px;fill:#f9a8d4;font-weight:700">Botón</text>
 <text x="636" y="165" text-anchor="middle" style="font-family:'Nunito',sans-serif;font-size:11px;fill:#f9a8d4;font-weight:700">sináptico</text>
-</svg>
+</svg></div>
   <div class="card">
     <p class="card-title sn">🧠 La neurona y sus partes</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">
@@ -1061,18 +828,10 @@ body {
     </div>
     <div class="paes-fb" id="qsn-fb"></div>
   </div>
-  <!-- P2 IA — Sistema Nervioso (sinapsis) -->
-  <div class="paes-box">
-    <div class="ai-tag">🤖 Pregunta de práctica · Habilidad H3 · elaborada para esta plataforma · revisión docente pendiente</div>
-    <div class="paes-ctx">Una investigadora aplica una toxina sobre neuronas motoras en cultivo. La toxina actúa exclusivamente dentro del botón sináptico. Después del tratamiento, los <strong>potenciales de acción se generan y propagan normalmente</strong> a lo largo del axón, pero no se produce contracción muscular. Análisis posteriores confirman que los receptores postsinápticos del músculo están intactos.</div>
-    <p class="paes-q">¿Cuál de las siguientes hipótesis es más coherente con los resultados observados?</p>
-    <div class="paes-opts" id="qsn2">
-      <div class="paes-opt" onclick="ans('qsn2','A')"><div class="ol">A</div><div class="ot">La toxina bloquea los canales de Na⁺ del axón, impidiendo la conducción del impulso nervioso.</div></div>
-      <div class="paes-opt" onclick="ans('qsn2','B')"><div class="ol">B</div><div class="ot">La toxina impide la fusión de vesículas sinápticas con la membrana presináptica, bloqueando la liberación del neurotransmisor.</div></div>
-      <div class="paes-opt" onclick="ans('qsn2','C')"><div class="ol">C</div><div class="ot">La toxina destruye los receptores de neurotransmisores en la membrana postsináptica del músculo.</div></div>
-      <div class="paes-opt" onclick="ans('qsn2','D')"><div class="ol">D</div><div class="ot">La toxina estimula la recaptación excesiva de neurotransmisores desde el espacio sináptico.</div></div>
-    </div>
-    <div class="paes-fb" id="qsn2-fb"></div>
+  <!-- P2 PAES 2025 placeholder -->
+  <div class="paes-ph">
+    <div class="paes-ph-tag">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología Módulo Común · Forma 153</div>
+    <div class="paes-ph-body"><strong>⚠️ Insertar aquí la pregunta real de PAES diciembre 2024 (Admisión 2025) sobre Sistema Nervioso</strong><br>Verificar enunciado, alternativas y respuesta correcta contra el clavijero oficial (Forma 153).<br><span style="font-size:.77rem;opacity:.6">Pendiente — requiere acceso al PDF de la prueba original</span></div>
   </div>
   <!-- P3 IA -->
   <div class="paes-box">
@@ -1109,7 +868,7 @@ body {
     <h2 class="rep">Reproducción Humana</h2>
     <p>Gametos, fecundación, ciclo reproductivo, sistemas reproductores y sexualidad integral.</p>
   </div>
-  <svg width="100%" viewBox="0 0 680 280" style="display:block;margin:12px 0;border-radius:12px">
+  <div class="svg-wrap"><svg width="100%" viewBox="0 0 680 280" style="display:block;margin:12px 0;border-radius:12px">
 <rect width="680" height="280" fill="#071812" rx="12"/>
 <!-- Títulos -->
 <text x="175" y="36" text-anchor="middle" style="font-family:'Fredoka One',cursive;font-size:18px;fill:#f472b6">Ovocito (gameto femenino)</text>
@@ -1167,7 +926,7 @@ body {
 <text x="516" y="224" style="font-family:'Nunito',sans-serif;font-size:11px;fill:#67e8f9;font-weight:700">Flagelo (cola)</text>
 <text x="516" y="238" style="font-family:'Nunito',sans-serif;font-size:10px;fill:#6db892">(movimiento)</text>
 <text x="505" y="268" text-anchor="middle" style="font-family:'Nunito',sans-serif;font-size:11px;fill:#6db892">Pequeño · Móvil · Pocos nutrientes</text>
-</svg>
+</svg></div>
   <div class="grid-2">
     <div class="card" style="border-left:4px solid var(--c-rep)">
       <p class="card-title rep">🧬 Gametos</p>
@@ -1253,7 +1012,7 @@ body {
       </ol>
     </div>
   </div>
-  <svg width="100%" viewBox="0 0 680 300" style="display:block;margin:12px 0;border-radius:12px">
+  <div class="svg-wrap"><svg width="100%" viewBox="0 0 680 300" style="display:block;margin:12px 0;border-radius:12px">
 <rect width="680" height="300" fill="#071812" rx="12"/>
 <!-- Título -->
 <text x="340" y="30" text-anchor="middle" style="font-family:'Fredoka One',cursive;font-size:18px;fill:#f472b6">Ciclo ovárico y uterino — 28 días</text>
@@ -1311,7 +1070,7 @@ body {
 <text x="310" y="255" style="font-family:'Nunito',sans-serif;font-size:11px;fill:#6db892">Días 5-14: se engruesa</text>
 <text x="480" y="255" style="font-family:'Nunito',sans-serif;font-size:11px;fill:#6db892">Días 14-28: secretor</text>
 <text x="355" y="270" text-anchor="middle" style="font-family:'Nunito',sans-serif;font-size:11px;fill:#fca5a5">Sin fecundación → progesterona cae → menstruación → nuevo ciclo</text>
-</svg>
+</svg></div>
   <div class="card">
     <p class="card-title rep">🔄 Ciclo ovárico y uterino</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
@@ -1451,17 +1210,9 @@ body {
     </div>
     <div class="paes-fb" id="qrep-fb"></div>
   </div>
-  <div class="paes-box">
-    <div class="paes-tag rep">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología · Forma 153 · Pregunta 62</div>
-    <div class="paes-ctx">En el atletismo a nivel profesional, se ha detectado un importante porcentaje de atletas que presentan baja disponibilidad de energía, <strong>ciclos menstruales amenorreicos anovulatorios</strong> y huesos débiles. A esta combinación de afecciones se le ha llamado "la tríada del atleta femenino".</div>
-    <p class="paes-q">¿Cuál de las siguientes opciones podría ser una <strong>consecuencia de la tríada del atleta femenino</strong> sobre la función reproductiva?</p>
-    <div class="paes-opts" id="qrep2">
-      <div class="paes-opt" onclick="ans('qrep2','A')"><div class="ol">A</div><div class="ot">Escasa capacidad de maduración de los folículos ováricos.</div></div>
-      <div class="paes-opt" onclick="ans('qrep2','B')"><div class="ol">B</div><div class="ot">Alta cantidad de cuerpos lúteos vacíos en los ovarios.</div></div>
-      <div class="paes-opt" onclick="ans('qrep2','C')"><div class="ol">C</div><div class="ot">Elevada cantidad de ovocitos liberados en cada ciclo.</div></div>
-      <div class="paes-opt" onclick="ans('qrep2','D')"><div class="ol">D</div><div class="ot">Baja cantidad de días del sangrado periódico.</div></div>
-    </div>
-    <div class="paes-fb" id="qrep2-fb"></div>
+  <div class="paes-ph">
+    <div class="paes-ph-tag">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología Módulo Común · Forma 153</div>
+    <div class="paes-ph-body"><strong>⚠️ Insertar aquí la pregunta real de PAES diciembre 2024 (Admisión 2025) sobre Reproducción Humana</strong><br>Verificar enunciado, alternativas y respuesta correcta contra el clavijero oficial (Forma 153).<br><span style="font-size:.77rem;opacity:.6">Pendiente — requiere acceso al PDF de la prueba original</span></div>
   </div>
   <div class="paes-box">
     <div class="ai-tag">🤖 Pregunta de práctica — elaborada para esta plataforma</div>
@@ -1623,9 +1374,8 @@ body {
     </div>
     <div class="paes-fb" id="qits-fb"></div>
   </div>
-  <!-- P2 real — PAES Invierno 2024 Forma 151 pregunta 66 -->
   <div class="paes-box">
-    <div class="paes-tag its">📄 Pregunta original · Habilidad H1 · Anticonceptivos · PAES Invierno 2024 (Admisión 2025) · Forma 151</div>
+    <div class="paes-tag its">📄 Pregunta original · PAES Invierno 2024 (Admisión 2025) · Forma 151 · Pregunta 66</div>
     <p class="paes-q">Una pareja utiliza un método anticonceptivo que <strong>no protege contra las ITS</strong>, sin embargo, presenta <strong>alta efectividad</strong> y <strong>no modifica los patrones menstruales ni hormonales</strong>. ¿Qué método anticonceptivo cumple con estas características?</p>
     <div class="paes-opts" id="qits_real">
       <div class="paes-opt" onclick="ans('qits_real','A')"><div class="ol">A</div><div class="ot">Ligadura de oviductos.</div></div>
@@ -1635,16 +1385,15 @@ body {
     </div>
     <div class="paes-fb" id="qits_real-fb"></div>
   </div>
-  <!-- P3 IA — ITS (clamidia) -->
   <div class="paes-box">
-    <div class="ai-tag">🤖 Pregunta de práctica · Habilidad H3 · elaborada para esta plataforma · revisión docente pendiente</div>
-    <div class="paes-ctx">Una estudiante investiga infecciones de transmisión sexual. Encuentra que la clamidia (causada por la bacteria <em>Chlamydia trachomatis</em>) frecuentemente <strong>no produce síntomas visibles</strong> en las personas infectadas, lo que retrasa el diagnóstico y el inicio del tratamiento con antibióticos.</div>
+    <div class="ai-tag">🤖 Pregunta de práctica · Habilidad H3 · revisión docente pendiente</div>
+    <div class="paes-ctx">Una estudiante investiga infecciones de transmisión sexual. La clamidia (<em>Chlamydia trachomatis</em>) frecuentemente <strong>no produce síntomas</strong>, retrasando el diagnóstico.</div>
     <p class="paes-q">Si una persona portadora de clamidia no recibe tratamiento, ¿cuál sería la consecuencia más probable a largo plazo?</p>
     <div class="paes-opts" id="qits_ia2">
-      <div class="paes-opt" onclick="ans('qits_ia2','A')"><div class="ol">A</div><div class="ot">Desarrollará anticuerpos permanentes que previenen una reinfección futura.</div></div>
-      <div class="paes-opt" onclick="ans('qits_ia2','B')"><div class="ol">B</div><div class="ot">La infección evolucionará hacia una infección viral sistémica de mayor gravedad.</div></div>
+      <div class="paes-opt" onclick="ans('qits_ia2','A')"><div class="ol">A</div><div class="ot">Desarrollará anticuerpos permanentes que previenen reinfección.</div></div>
+      <div class="paes-opt" onclick="ans('qits_ia2','B')"><div class="ol">B</div><div class="ot">La infección evolucionará hacia una infección viral de mayor gravedad.</div></div>
       <div class="paes-opt" onclick="ans('qits_ia2','C')"><div class="ol">C</div><div class="ot">Daño en los órganos reproductores que puede resultar en infertilidad.</div></div>
-      <div class="paes-opt" onclick="ans('qits_ia2','D')"><div class="ol">D</div><div class="ot">La infección desaparece sola sin consecuencias para la salud reproductiva.</div></div>
+      <div class="paes-opt" onclick="ans('qits_ia2','D')"><div class="ol">D</div><div class="ot">La infección desaparece sola sin consecuencias.</div></div>
     </div>
     <div class="paes-fb" id="qits_ia2-fb"></div>
   </div>
@@ -1827,66 +1576,39 @@ body {
   <div class="grid-2">
     <div class="card">
       <p class="card-title cc">🧬 Compactación del ADN</p>
-      <div style="background:#071812;border-radius:12px;padding:18px 14px;margin:10px 0;font-family:'Nunito',sans-serif">
-<div style="font-family:'Fredoka One',cursive;font-size:19px;color:#a78bfa;text-align:center;margin-bottom:18px">🧬 Niveles de compactación del ADN</div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
-
-  <div style="background:#1e1545;border-radius:12px;padding:14px;border:2px solid #a78bfa;text-align:center">
-    <div style="font-family:'Fredoka One',cursive;font-size:28px;color:#c4b5fd;margin-bottom:6px">①</div>
-    <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#c4b5fd;margin-bottom:10px">Doble hélice</div>
-    <svg width="100%" viewBox="0 0 100 80">
-      <path d="M20 15 Q50 25 80 15 Q50 5 20 15" fill="none" stroke="#a78bfa" stroke-width="2"/>
-      <path d="M20 30 Q50 40 80 30 Q50 20 20 30" fill="none" stroke="#818cf8" stroke-width="2"/>
-      <path d="M20 45 Q50 55 80 45 Q50 35 20 45" fill="none" stroke="#a78bfa" stroke-width="2"/>
-      <path d="M20 60 Q50 70 80 60 Q50 50 20 60" fill="none" stroke="#818cf8" stroke-width="2"/>
-    </svg>
-    <div style="font-size:12px;color:#6db892;margin-top:6px">ADN desnudo</div>
-    <div style="font-size:13px;color:#a78bfa;font-weight:700;margin-top:4px">~2 nm</div>
-  </div>
-
-  <div style="background:#1e1545;border-radius:12px;padding:14px;border:2px solid #818cf8;text-align:center">
-    <div style="font-family:'Fredoka One',cursive;font-size:28px;color:#c4b5fd;margin-bottom:6px">②</div>
-    <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#c4b5fd;margin-bottom:10px">Nucleosoma</div>
-    <svg width="100%" viewBox="0 0 100 80">
-      <circle cx="30" cy="42" r="14" fill="#4338ca" stroke="#818cf8" stroke-width="1.5"/>
-      <circle cx="58" cy="38" r="14" fill="#4338ca" stroke="#818cf8" stroke-width="1.5"/>
-      <circle cx="78" cy="44" r="14" fill="#4338ca" stroke="#818cf8" stroke-width="1.5"/>
-      <path d="M5 42 Q30 28 58 38 Q72 42 82 40 Q90 36 100 30" fill="none" stroke="#a78bfa" stroke-width="2"/>
-    </svg>
-    <div style="font-size:12px;color:#6db892;margin-top:6px">ADN + histonas</div>
-    <div style="font-size:13px;color:#818cf8;font-weight:700;margin-top:4px">~11 nm</div>
-  </div>
-
-  <div style="background:#1e1545;border-radius:12px;padding:14px;border:2px solid #06b6d4;text-align:center">
-    <div style="font-family:'Fredoka One',cursive;font-size:28px;color:#67e8f9;margin-bottom:6px">③</div>
-    <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#67e8f9;margin-bottom:10px">Cromatina</div>
-    <svg width="100%" viewBox="0 0 100 80">
-      <path d="M20 20 Q40 30 25 45 Q45 55 30 65" fill="none" stroke="#06b6d4" stroke-width="6" stroke-linecap="round"/>
-      <path d="M55 15 Q75 25 60 40 Q80 50 65 65" fill="none" stroke="#06b6d4" stroke-width="6" stroke-linecap="round"/>
-    </svg>
-    <div style="font-size:12px;color:#6db892;margin-top:6px">Fibra compacta</div>
-    <div style="font-size:13px;color:#06b6d4;font-weight:700;margin-top:4px">~30 nm</div>
-  </div>
-
-  <div style="background:#1a0818;border-radius:12px;padding:14px;border:2px solid #f472b6;text-align:center">
-    <div style="font-family:'Fredoka One',cursive;font-size:28px;color:#f9a8d4;margin-bottom:6px">④</div>
-    <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#f9a8d4;margin-bottom:10px">Cromosoma</div>
-    <svg width="100%" viewBox="0 0 100 80">
-      <rect x="28" y="8" width="18" height="58" rx="5" fill="#f472b6" opacity=".8"/>
-      <rect x="54" y="8" width="18" height="58" rx="5" fill="#f472b6" opacity=".8"/>
-      <line x1="36" y1="37" x2="54" y2="37" stroke="#fce7f3" stroke-width="2.5"/>
-    </svg>
-    <div style="font-size:12px;color:#6db892;margin-top:6px">Máxima condensación</div>
-    <div style="font-size:13px;color:#f472b6;font-weight:700;margin-top:4px">Metafase ⭐</div>
-  </div>
-
+      <div style="background:#071812;border-radius:14px;padding:18px 14px 16px;margin:10px 0;font-family:'Nunito',sans-serif">
+<div style="font-family:'Fredoka One',cursive;font-size:18px;color:#a78bfa;text-align:center;margin-bottom:16px">🧬 5 niveles de compactación del ADN</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<div data-no-carousel="1" style="display:grid;grid-template-columns:40px 148px 1fr;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid rgba(124,58,237,.3);background:rgba(124,58,237,.05)">
+  <div style="font-family:'Fredoka One',cursive;font-size:22px;color:#7c3aed;text-align:center">①</div>
+  <svg width="100%" viewBox="0 0 160 80" style="display:block"><path d="M6 14 C22 14 22 66 38 66 C54 66 54 14 70 14 C86 14 86 66 102 66 C118 66 118 14 134 14 C148 14 152 28 154 40" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/><path d="M6 66 C22 66 22 14 38 14 C54 14 54 66 70 66 C86 66 86 14 102 14 C118 14 118 66 134 66 C148 66 152 52 154 40" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/><line x1="22" y1="20" x2="22" y2="60" stroke="#c4b5fd" stroke-width="1.8" opacity=".7"/><line x1="38" y1="14" x2="38" y2="66" stroke="#c4b5fd" stroke-width="1.8" opacity=".7"/><line x1="54" y1="20" x2="54" y2="60" stroke="#c4b5fd" stroke-width="1.8" opacity=".7"/><line x1="70" y1="14" x2="70" y2="66" stroke="#c4b5fd" stroke-width="1.8" opacity=".7"/><line x1="86" y1="20" x2="86" y2="60" stroke="#c4b5fd" stroke-width="1.8" opacity=".7"/><line x1="102" y1="14" x2="102" y2="66" stroke="#c4b5fd" stroke-width="1.8" opacity=".7"/><line x1="118" y1="20" x2="118" y2="60" stroke="#c4b5fd" stroke-width="1.8" opacity=".7"/></svg>
+  <div><div style="font-family:'Fredoka One',cursive;font-size:14px;color:#c4b5fd;margin-bottom:2px">Doble hélice de ADN</div><div style="display:inline-block;font-size:11px;color:#a78bfa;background:rgba(124,58,237,.12);border-radius:10px;padding:1px 8px;margin-bottom:4px">~2 nm</div><div style="font-size:12px;color:#6db892;line-height:1.5">Dos hebras unidas por bases nitrogenadas. Estado base, sin proteínas.</div></div>
 </div>
-<div style="display:flex;justify-content:space-around;margin-top:12px;padding:0 20px">
-  <div style="font-size:20px;color:#6db892">①→②</div>
-  <div style="font-size:20px;color:#6db892">②→③</div>
-  <div style="font-size:20px;color:#6db892">③→④</div>
+<div style="text-align:center;font-size:14px;color:#4ade80;line-height:1">↓</div>
+<div data-no-carousel="1" style="display:grid;grid-template-columns:40px 148px 1fr;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid rgba(14,116,144,.3);background:rgba(14,116,144,.05)">
+  <div style="font-family:'Fredoka One',cursive;font-size:22px;color:#0e7490;text-align:center">②</div>
+  <svg width="100%" viewBox="0 0 160 80" style="display:block"><path d="M4 40 Q12 30 14 40" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" opacity=".6"/><rect x="22" y="22" width="32" height="36" rx="7" fill="rgba(14,116,144,.15)" stroke="#0e7490" stroke-width="2"/><ellipse cx="38" cy="22" rx="16" ry="6" fill="rgba(14,116,144,.28)" stroke="#0e7490" stroke-width="2"/><ellipse cx="38" cy="58" rx="16" ry="6" fill="rgba(14,116,144,.1)" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3 2"/><text x="38" y="43" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0e7490">H</text><rect x="64" y="22" width="32" height="36" rx="7" fill="rgba(14,116,144,.15)" stroke="#0e7490" stroke-width="2"/><ellipse cx="80" cy="22" rx="16" ry="6" fill="rgba(14,116,144,.28)" stroke="#0e7490" stroke-width="2"/><ellipse cx="80" cy="58" rx="16" ry="6" fill="rgba(14,116,144,.1)" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3 2"/><text x="80" y="43" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0e7490">H</text><rect x="106" y="22" width="32" height="36" rx="7" fill="rgba(14,116,144,.15)" stroke="#0e7490" stroke-width="2"/><ellipse cx="122" cy="22" rx="16" ry="6" fill="rgba(14,116,144,.28)" stroke="#0e7490" stroke-width="2"/><ellipse cx="122" cy="58" rx="16" ry="6" fill="rgba(14,116,144,.1)" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3 2"/><text x="122" y="43" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0e7490">H</text><path d="M4 40 Q12 28 22 32" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/><path d="M54 32 Q60 28 64 32" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/><path d="M96 32 Q102 28 106 32" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/><path d="M138 32 Q148 28 156 36" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <div><div style="font-family:'Fredoka One',cursive;font-size:14px;color:#38bdf8;margin-bottom:2px">Nucleosomas — "collar de cuentas"</div><div style="display:inline-block;font-size:11px;color:#38bdf8;background:rgba(14,116,144,.12);border-radius:10px;padding:1px 8px;margin-bottom:4px">~11 nm</div><div style="font-size:12px;color:#6db892;line-height:1.5">El ADN se enrolla alrededor de carretes de <strong style="color:#e6fdf0">histonas (H)</strong>. Cada carrete tiene 8 histonas.</div></div>
 </div>
-<div style="text-align:center;font-size:12px;color:#6db892;margin-top:6px">Compactación progresiva: el ADN se enrolla en torno a histonas y se compacta para caber en el núcleo</div>
+<div style="text-align:center;font-size:14px;color:#4ade80;line-height:1">↓</div>
+<div style="padding:11px 10px;border-radius:11px;border:1px solid rgba(21,128,61,.3);background:rgba(21,128,61,.05)">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="font-family:'Fredoka One',cursive;font-size:22px;color:#15803d;min-width:40px;text-align:center">③</div><div><div style="font-family:'Fredoka One',cursive;font-size:14px;color:#4ade80;margin-bottom:1px">Fibra de cromatina — interfase</div><div style="display:inline-block;font-size:11px;color:#4ade80;background:rgba(21,128,61,.12);border-radius:10px;padding:1px 8px">~30 nm</div></div></div>
+  <div class="svg-wrap"><svg width="100%" viewBox="0 0 600 72" style="display:block;margin-bottom:6px"><rect x="4" y="14" width="592" height="44" rx="22" fill="rgba(21,128,61,.07)" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6 3"/><line x1="4" y1="36" x2="596" y2="36" stroke="#7c3aed" stroke-width="1.5" opacity=".35"/><ellipse cx="28" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="76" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="124" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="172" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="220" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="268" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="316" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="364" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="412" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="460" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="508" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><ellipse cx="556" cy="36" rx="16" ry="12" fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1.5"/><path d="M4 36 Q16 26 28 36 Q40 46 76 36 Q88 26 124 36 Q136 46 172 36 Q184 26 220 36 Q232 46 268 36 Q280 26 316 36 Q328 46 364 36 Q376 26 412 36 Q424 46 460 36 Q472 26 508 36 Q520 46 556 36 Q568 26 596 36" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/><text x="300" y="63" text-anchor="middle" style="font-size:10px;fill:#15803d">nucleosomas empacados · fibra de cromatina ~30 nm</text></svg></div>
+  <div style="font-size:12px;color:#6db892;line-height:1.5;padding-left:50px">Nucleosomas compactados formando una fibra más gruesa. Estado habitual en el núcleo durante la <strong style="color:#e6fdf0">interfase</strong>.</div>
+</div>
+<div style="text-align:center;font-size:14px;color:#4ade80;line-height:1">↓</div>
+<div data-no-carousel="1" style="display:grid;grid-template-columns:40px 148px 1fr;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid rgba(180,83,9,.3);background:rgba(180,83,9,.05)">
+  <div style="font-family:'Fredoka One',cursive;font-size:22px;color:#b45309;text-align:center">④</div>
+  <svg width="100%" viewBox="0 0 160 88" style="display:block"><path d="M52 5 C44 5 36 11 35 20 C34 29 40 34 46 38 C40 42 34 47 35 56 C36 65 44 71 52 71 C57 71 61 68 63 63 L63 50 C59 47 56 43 56 38 C56 33 59 29 63 25 L63 13 C61 8 57 5 52 5Z" fill="rgba(180,83,9,.22)" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/><path d="M78 5 C86 5 94 11 95 20 C96 29 90 34 84 38 C90 42 96 47 95 56 C94 65 86 71 78 71 C73 71 69 68 67 63 L67 50 C71 47 74 43 74 38 C74 33 71 29 67 25 L67 13 C69 8 73 5 78 5Z" fill="rgba(180,83,9,.22)" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/><path d="M63 25 C61 29 60 33 60 38 C60 43 61 47 63 50 L67 50 C69 47 70 43 70 38 C70 33 69 29 67 25Z" fill="#b45309" opacity=".45"/><line x1="37" y1="14" x2="61" y2="14" stroke="#b45309" stroke-width="3" opacity=".35" stroke-linecap="round"/><line x1="36" y1="24" x2="61" y2="24" stroke="#b45309" stroke-width="4.5" opacity=".25" stroke-linecap="round"/><line x1="37" y1="52" x2="61" y2="52" stroke="#b45309" stroke-width="3.5" opacity=".3" stroke-linecap="round"/><line x1="36" y1="62" x2="61" y2="62" stroke="#b45309" stroke-width="2.5" opacity=".35" stroke-linecap="round"/><line x1="69" y1="14" x2="93" y2="14" stroke="#b45309" stroke-width="3" opacity=".35" stroke-linecap="round"/><line x1="69" y1="24" x2="94" y2="24" stroke="#b45309" stroke-width="4.5" opacity=".25" stroke-linecap="round"/><line x1="69" y1="52" x2="93" y2="52" stroke="#b45309" stroke-width="3.5" opacity=".3" stroke-linecap="round"/><line x1="69" y1="62" x2="94" y2="62" stroke="#b45309" stroke-width="2.5" opacity=".35" stroke-linecap="round"/><text x="128" y="34" text-anchor="middle" style="font-size:10px;fill:#b45309;font-weight:700">2 cromátidas</text><text x="128" y="46" text-anchor="middle" style="font-size:10px;fill:#b45309;font-weight:700">ya visibles</text><text x="128" y="60" text-anchor="middle" style="font-size:10px;fill:#b45309;opacity:.6">condensando...</text><line x1="97" y1="38" x2="112" y2="38" stroke="#b45309" stroke-width="0.8" stroke-dasharray="3 2"/></svg>
+  <div><div style="font-family:'Fredoka One',cursive;font-size:14px;color:#f59e0b;margin-bottom:2px">Cromatina condensada — profase</div><div style="display:inline-block;font-size:11px;color:#f59e0b;background:rgba(180,83,9,.12);border-radius:10px;padding:1px 8px;margin-bottom:4px">~300 nm</div><div style="font-size:12px;color:#6db892;line-height:1.5">La fibra forma bucles. Las <strong style="color:#e6fdf0">dos cromátidas hermanas</strong> ya se distinguen. Condensación en progreso.</div></div>
+</div>
+<div style="text-align:center;font-size:14px;color:#4ade80;line-height:1">↓</div>
+<div data-no-carousel="1" style="display:grid;grid-template-columns:40px 148px 1fr;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid rgba(185,28,28,.3);background:rgba(185,28,28,.05)">
+  <div style="font-family:'Fredoka One',cursive;font-size:22px;color:#b91c1c;text-align:center">⑤</div>
+  <svg width="100%" viewBox="0 0 160 88" style="display:block"><path d="M55 4 C47 4 38 10 37 20 C36 30 43 36 49 40 C43 44 36 50 37 60 C38 70 47 76 55 76 C61 76 65 72 67 66 L67 52 C63 48 60 44 60 40 C60 36 63 32 67 28 L67 14 C65 8 61 4 55 4Z" fill="rgba(185,28,28,.28)" stroke="#b91c1c" stroke-width="2.2" stroke-linejoin="round"/><path d="M85 4 C93 4 102 10 103 20 C104 30 97 36 91 40 C97 44 104 50 103 60 C102 70 93 76 85 76 C79 76 75 72 73 66 L73 52 C77 48 80 44 80 40 C80 36 77 32 73 28 L73 14 C75 8 79 4 85 4Z" fill="rgba(185,28,28,.28)" stroke="#b91c1c" stroke-width="2.2" stroke-linejoin="round"/><path d="M67 28 C65 32 64 36 64 40 C64 44 65 48 67 52 L73 52 C75 48 76 44 76 40 C76 36 75 32 73 28Z" fill="#b91c1c" opacity=".5"/><line x1="39" y1="13" x2="65" y2="13" stroke="#b91c1c" stroke-width="2.5" opacity=".4" stroke-linecap="round"/><line x1="38" y1="22" x2="65" y2="22" stroke="#b91c1c" stroke-width="4" opacity=".3" stroke-linecap="round"/><line x1="38" y1="56" x2="65" y2="56" stroke="#b91c1c" stroke-width="3" opacity=".35" stroke-linecap="round"/><line x1="38" y1="65" x2="65" y2="65" stroke="#b91c1c" stroke-width="2" opacity=".4" stroke-linecap="round"/><line x1="75" y1="13" x2="101" y2="13" stroke="#b91c1c" stroke-width="2.5" opacity=".4" stroke-linecap="round"/><line x1="75" y1="22" x2="102" y2="22" stroke="#b91c1c" stroke-width="4" opacity=".3" stroke-linecap="round"/><line x1="75" y1="56" x2="101" y2="56" stroke="#b91c1c" stroke-width="3" opacity=".35" stroke-linecap="round"/><line x1="75" y1="65" x2="102" y2="65" stroke="#b91c1c" stroke-width="2" opacity=".4" stroke-linecap="round"/><text x="132" y="28" text-anchor="middle" style="font-size:10px;fill:#f87171;font-weight:700">Máxima</text><text x="132" y="40" text-anchor="middle" style="font-size:10px;fill:#f87171;font-weight:700">condensación</text><text x="132" y="56" text-anchor="middle" style="font-size:10px;fill:#f87171;opacity:.65">visible al</text><text x="132" y="67" text-anchor="middle" style="font-size:10px;fill:#f87171;opacity:.65">microscopio</text><line x1="105" y1="40" x2="118" y2="40" stroke="#b91c1c" stroke-width="0.8" stroke-dasharray="3 2"/></svg>
+  <div><div style="font-family:'Fredoka One',cursive;font-size:14px;color:#f87171;margin-bottom:2px">Cromosoma condensado — metafase</div><div style="display:inline-block;font-size:11px;color:#f87171;background:rgba(185,28,28,.12);border-radius:10px;padding:1px 8px;margin-bottom:4px">~700 nm · visible al microscopio óptico</div><div style="font-size:12px;color:#6db892;line-height:1.5">Máxima compactación. Las cromátidas unidas en el centrómero. Visible en metafase.</div><div style="display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;background:rgba(185,28,28,.12);color:#f87171;margin-top:5px">⭐ Clave PAES — metafase</div></div>
+</div>
+</div>
 </div>
       <ol style="padding-left:20px;font-size:.9rem">
         <li><strong>Interfase:</strong> ADN como cromatina dispersa — accesible para transcripción</li>
@@ -1896,11 +1618,11 @@ body {
     </div>
     <div class="card">
       <p class="card-title cc">↔️ Mitosis vs Meiosis</p>
-      <div style="background:#071812;border-radius:12px;padding:14px;margin:10px 0;font-family:Nunito,sans-serif">
-<div style="font-family:Fredoka One,cursive;font-size:17px;color:#a78bfa;margin-bottom:12px">Mitosis vs Meiosis</div>
+      <div style="background:#071812;border-radius:12px;padding:14px;margin:10px 0;font-family:'Nunito',sans-serif">
+<div style="font-family:'Fredoka One',cursive;font-size:17px;color:#a78bfa;margin-bottom:12px">Mitosis vs Meiosis</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <div style="background:#1e1545;border-radius:12px;padding:14px;border:2px solid #7c3aed">
-  <div style="font-family:Fredoka One,cursive;font-size:18px;color:#c4b5fd;text-align:center;margin-bottom:10px">Mitosis</div>
+  <div style="font-family:'Fredoka One',cursive;font-size:18px;color:#c4b5fd;text-align:center;margin-bottom:10px">Mitosis</div>
   <div style="display:flex;flex-direction:column;gap:7px">
     <div style="display:flex;justify-content:space-between;background:#0d0d2e;border-radius:6px;padding:7px 10px"><span style="font-size:12px;color:#a78bfa;font-weight:700">Divisiones</span><span style="font-size:12px;color:#e6fdf0;font-weight:800">1</span></div>
     <div style="display:flex;justify-content:space-between;background:#0d0d2e;border-radius:6px;padding:7px 10px"><span style="font-size:12px;color:#a78bfa;font-weight:700">Células resultantes</span><span style="font-size:12px;color:#e6fdf0;font-weight:800">2 células</span></div>
@@ -1911,7 +1633,7 @@ body {
   </div>
 </div>
 <div style="background:#0c2232;border-radius:12px;padding:14px;border:2px solid #0e7490">
-  <div style="font-family:Fredoka One,cursive;font-size:18px;color:#38bdf8;text-align:center;margin-bottom:10px">Meiosis</div>
+  <div style="font-family:'Fredoka One',cursive;font-size:18px;color:#38bdf8;text-align:center;margin-bottom:10px">Meiosis</div>
   <div style="display:flex;flex-direction:column;gap:7px">
     <div style="display:flex;justify-content:space-between;background:#071820;border-radius:6px;padding:7px 10px"><span style="font-size:12px;color:#67e8f9;font-weight:700">Divisiones</span><span style="font-size:12px;color:#e6fdf0;font-weight:800">2 (I y II)</span></div>
     <div style="display:flex;justify-content:space-between;background:#071820;border-radius:6px;padding:7px 10px"><span style="font-size:12px;color:#67e8f9;font-weight:700">Células resultantes</span><span style="font-size:12px;color:#e6fdf0;font-weight:800">4 células</span></div>
@@ -1957,17 +1679,9 @@ body {
     </div>
     <div class="paes-fb" id="qcc-fb"></div>
   </div>
-  <div class="paes-box">
-    <div class="paes-tag cc">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología · Forma 153 · Pregunta 73</div>
-    <div class="paes-ctx">Durante un experimento, un grupo de ratones de laboratorio fue inoculado con <strong>moléculas precursoras de ADN</strong>, previamente tratadas con una técnica de fluorescencia. Al cabo de una hora, se extrajeron muestras de piel de estos ratones, verificándose que el <strong>10% de las células presentaba fluorescencia en el núcleo</strong>.</div>
-    <p class="paes-q">¿En qué <strong>etapa del ciclo celular</strong> se habrán incorporado las moléculas precursoras a las células de la piel de estos ratones?</p>
-    <div class="paes-opts" id="qcc2">
-      <div class="paes-opt" onclick="ans('qcc2','A')"><div class="ol">A</div><div class="ot">En S.</div></div>
-      <div class="paes-opt" onclick="ans('qcc2','B')"><div class="ol">B</div><div class="ot">En G2.</div></div>
-      <div class="paes-opt" onclick="ans('qcc2','C')"><div class="ol">C</div><div class="ot">En anafase.</div></div>
-      <div class="paes-opt" onclick="ans('qcc2','D')"><div class="ol">D</div><div class="ot">En metafase.</div></div>
-    </div>
-    <div class="paes-fb" id="qcc2-fb"></div>
+  <div class="paes-ph">
+    <div class="paes-ph-tag">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología Módulo Común · Forma 153</div>
+    <div class="paes-ph-body"><strong>⚠️ Insertar aquí la pregunta real de PAES diciembre 2024 (Admisión 2025) sobre Ciclo Celular</strong><br>Verificar enunciado, alternativas y respuesta correcta contra el clavijero oficial (Forma 153).<br><span style="font-size:.77rem;opacity:.6">Pendiente — requiere acceso al PDF de la prueba original</span></div>
   </div>
   <div class="paes-box">
     <div class="ai-tag">🤖 Pregunta de práctica — elaborada para esta plataforma</div>
@@ -2095,48 +1809,30 @@ body {
         <li><strong>Cambio gradual</strong> de la población en el tiempo</li>
       </ol>
     </div>
+    
     <div class="card">
-      <p class="card-title evo">📚 Lamarck vs Darwin</p>
-      <div style="background:#071812;border-radius:12px;padding:14px;margin:10px 0;font-family:'Nunito',sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:12px">
-<div style="background:#2d0808;border-radius:12px;padding:14px;border:2px solid #ef4444">
-  <div style="text-align:center;font-size:24px;margin-bottom:6px">❌</div>
-  <div style="font-family:'Fredoka One',cursive;font-size:18px;color:#f87171;text-align:center;margin-bottom:10px">Lamarck</div>
-  <div style="display:flex;flex-direction:column;gap:7px">
-    <div style="background:#1a0808;border-radius:7px;padding:8px 10px">
-      <div style="font-size:12px;color:#fca5a5;font-weight:700">Idea central</div>
-      <div style="font-size:12px;color:#e6fdf0">Los organismos se adaptan durante su vida y transmiten esos cambios adquiridos</div>
-    </div>
-    <div style="background:#1a0808;border-radius:7px;padding:8px 10px">
-      <div style="font-size:12px;color:#fca5a5;font-weight:700">Ejemplo jirafa</div>
-      <div style="font-size:12px;color:#e6fdf0">Las jirafas estiraron el cuello durante su vida y sus hijos heredaron cuellos más largos</div>
-    </div>
-    <div style="background:#1a0808;border-radius:7px;padding:8px 10px">
-      <div style="font-size:12px;color:#fca5a5;font-weight:700">¿Es correcto?</div>
-      <div style="font-size:12px;color:#fca5a5;font-weight:800">NO — los rasgos adquiridos durante la vida no se heredan</div>
-    </div>
-  </div>
-</div>
-<div style="background:#0a2210;border-radius:12px;padding:14px;border:2px solid #22c55e">
-  <div style="text-align:center;font-size:24px;margin-bottom:6px">✅</div>
-  <div style="font-family:'Fredoka One',cursive;font-size:18px;color:#22c55e;text-align:center;margin-bottom:10px">Darwin / Wallace</div>
-  <div style="display:flex;flex-direction:column;gap:7px">
-    <div style="background:#0a1a0c;border-radius:7px;padding:8px 10px">
-      <div style="font-size:12px;color:#4ade80;font-weight:700">Idea central</div>
-      <div style="font-size:12px;color:#e6fdf0">Existe variación en la población; el ambiente selecciona a los individuos más adaptados</div>
-    </div>
-    <div style="background:#0a1a0c;border-radius:7px;padding:8px 10px">
-      <div style="font-size:12px;color:#4ade80;font-weight:700">Ejemplo jirafa</div>
-      <div style="font-size:12px;color:#e6fdf0">Las jirafas con cuello largo ya existían; tenían ventaja y se reprodujeron más → la población cambió</div>
-    </div>
-    <div style="background:#0a1a0c;border-radius:7px;padding:8px 10px">
-      <div style="font-size:12px;color:#4ade80;font-weight:700">¿Es correcto?</div>
-      <div style="font-size:12px;color:#4ade80;font-weight:800">SÍ — selección natural sobre variación ya existente</div>
-    </div>
-  </div>
-</div>
-</div>
-      <p style="margin-bottom:8px;font-size:.9rem;color:var(--text-dim)"><strong style="color:var(--text)">Lamarck (incorrecto):</strong> organismos se adaptan durante su vida y transmiten esos cambios adquiridos.</p>
-      <p style="font-size:.9rem;color:var(--text-dim)"><strong style="color:var(--text)">Darwin/Wallace (correcto):</strong> los individuos más adaptados ya existían. El ambiente selecciona la variación ya presente en la población.</p>
+      <p class="card-title evo">⚖️ Lamarck vs Darwin</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:#1a0808;border-radius:10px;padding:12px;border-left:4px solid #f87171">
+          <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#f87171;margin-bottom:6px">❌ Lamarck (incorrecto)</div>
+          <ul style="font-size:.83rem;color:var(--text-dim);line-height:1.7;padding-left:16px">
+            <li>Los organismos se <strong style="color:var(--text)">adaptan durante su vida</strong> por el uso/desuso de órganos</li>
+            <li>Estos cambios <strong style="color:var(--text)">se heredan</strong> a la descendencia</li>
+            <li>Ejemplo: las jirafas estiraron el cuello → heredaron cuello largo</li>
+          </ul>
+          <div style="background:#2d0808;border-radius:6px;padding:6px 10px;margin-top:8px;font-size:11px;color:#fca5a5">La herencia de caracteres adquiridos no existe</div>
+        </div>
+        <div style="background:#0a2210;border-radius:10px;padding:12px;border-left:4px solid #4ade80">
+          <div style="font-family:'Fredoka One',cursive;font-size:14px;color:#4ade80;margin-bottom:6px">✅ Darwin / Wallace (correcto)</div>
+          <ul style="font-size:.83rem;color:var(--text-dim);line-height:1.7;padding-left:16px">
+            <li>Existe <strong style="color:var(--text)">variación natural</strong> en la población (ya presente)</li>
+            <li>El ambiente <strong style="color:var(--text)">selecciona</strong> a los más adaptados</li>
+            <li>Los seleccionados se <strong style="color:var(--text)">reproducen más</strong> → transmiten sus rasgos</li>
+            <li>Ejemplo: ya existían jirafas con cuello largo → sobrevivieron más</li>
+          </ul>
+          <div style="background:#0a2210;border-radius:6px;padding:6px 10px;margin-top:8px;font-size:11px;color:#86efac">⭐ PAES: la selección actúa sobre variación YA EXISTENTE</div>
+        </div>
+      </div>
     </div>
   </div>
   <div style="background:#071812;border-radius:12px;padding:16px;margin:12px 0;font-family:'Nunito',sans-serif">
@@ -2202,17 +1898,9 @@ body {
     </div>
     <div class="paes-fb" id="qevo-fb"></div>
   </div>
-  <div class="paes-box">
-    <div class="paes-tag evo">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología · Forma 153 · Pregunta 68</div>
-    <div class="paes-ctx">La <strong>selección artificial</strong> consiste en separar un pequeño grupo de organismos para controlar su reproducción de manera sistemática, enfocándose en mantener ciertas características de interés. La domesticación del lobo es un ejemplo: hace unos 15 mil años el ser humano comenzó a reproducir lobos, seleccionando los más dóciles. Así se obtuvo la especie <em>Canis familiaris</em> (perro).</div>
-    <p class="paes-q">¿Cuál de las siguientes opciones establece una <strong>relación correcta entre las premisas de la selección natural</strong> y el proceso de domesticación del lobo?</p>
-    <div class="paes-opts" id="qevo2">
-      <div class="paes-opt" onclick="ans('qevo2','A')"><div class="ol">A</div><div class="ot">Variabilidad — La existencia actual de perros con diversos tamaños y rasgos anatómicos.</div></div>
-      <div class="paes-opt" onclick="ans('qevo2','B')"><div class="ol">B</div><div class="ot">Herencia — La posibilidad de transmitir a la descendencia los rasgos presentes en los progenitores.</div></div>
-      <div class="paes-opt" onclick="ans('qevo2','C')"><div class="ol">C</div><div class="ot">Sobrevivencia diferencial — La capacidad de sobrevivir durante muchos años bajo el cuidado de los humanos.</div></div>
-      <div class="paes-opt" onclick="ans('qevo2','D')"><div class="ol">D</div><div class="ot">Presiones selectivas — La presencia de parásitos que afectan selectivamente la calidad de vida de los perros.</div></div>
-    </div>
-    <div class="paes-fb" id="qevo2-fb"></div>
+  <div class="paes-ph">
+    <div class="paes-ph-tag">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología Módulo Común · Forma 153</div>
+    <div class="paes-ph-body"><strong>⚠️ Insertar aquí la pregunta real de PAES diciembre 2024 (Admisión 2025) sobre Evolución</strong><br>Verificar enunciado, alternativas y respuesta correcta contra el clavijero oficial (Forma 153).<br><span style="font-size:.77rem;opacity:.6">Pendiente — requiere acceso al PDF de la prueba original</span></div>
   </div>
   <div class="paes-box">
     <div class="ai-tag">🤖 Pregunta de práctica — elaborada para esta plataforma</div>
@@ -2248,8 +1936,8 @@ body {
     <h2 class="fot">Fotosíntesis y Respiración Celular</h2>
     <p>Flujo de energía y materia en los ecosistemas. Autótrofos, heterótrofos y reciclaje de gases.</p>
   </div>
-  <div style="background:#071812;border-radius:12px;padding:16px;margin:12px 0;font-family:'Nunito',sans-serif;display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:center">
-<div style="background:#0a2210;border-radius:12px 0 0 12px;padding:16px;border:1.5px solid #4ade80;border-right:none;text-align:center">
+  <div style="background:#071812;border-radius:12px;padding:0;margin:12px 0;font-family:'Nunito',sans-serif;display:flex;flex-direction:column;gap:8px">
+<div style="background:#0a2210;border-radius:12px;padding:16px;border:1.5px solid #4ade80;text-align:center">
   <div style="font-size:40px;margin-bottom:8px">🌿</div>
   <div style="font-family:'Fredoka One',cursive;font-size:19px;color:#4ade80;margin-bottom:8px">Autótrofo</div>
   <div style="font-size:12px;color:#86efac;font-weight:700;margin-bottom:6px">"Productor"</div>
@@ -2260,12 +1948,8 @@ body {
   </div>
   <div style="margin-top:10px;font-size:12px;color:#e6fdf0">CO₂ + H₂O + ☀️<br>↓<br><strong style="color:#4ade80">Glucosa + O₂</strong></div>
 </div>
-<div style="display:flex;flex-direction:column;align-items:center;padding:20px 14px;background:#0d2218">
-  <div style="font-size:20px;color:#4ade80">→</div>
-  <div style="font-size:11px;color:#6db892;text-align:center;margin:4px 0;writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg)">Flujo de energía</div>
-  <div style="font-size:20px;color:#f472b6">→</div>
-</div>
-<div style="background:#1a0818;border-radius:0 12px 12px 0;padding:16px;border:1.5px solid #f472b6;border-left:none;text-align:center">
+<div style="text-align:center;font-size:20px;color:#4ade80;padding:4px">↓ flujo de energía ↓</div>
+<div style="background:#1a0818;border-radius:12px;padding:16px;border:1.5px solid #f472b6;text-align:center">
   <div style="font-size:40px;margin-bottom:8px">🦁</div>
   <div style="font-family:'Fredoka One',cursive;font-size:19px;color:#f472b6;margin-bottom:8px">Heterótrofo</div>
   <div style="font-size:12px;color:#f9a8d4;font-weight:700;margin-bottom:6px">"Consumidor / Descomponedor"</div>
@@ -2277,29 +1961,7 @@ body {
   <div style="margin-top:10px;font-size:12px;color:#e6fdf0">Glucosa + O₂<br>↓<br><strong style="color:#f472b6">CO₂ + H₂O + ATP</strong></div>
 </div>
 </div>
-  <div class="card" style="border-left:4px solid var(--c-fot)">
-    <p class="card-title fot">🌱 Autótrofos vs Heterótrofos <span class="nuevo-tag">NUEVO · Temario 2027</span></p>
-    <div class="grid-2">
-      <div>
-        <p style="font-weight:900;color:var(--text);margin-bottom:8px;font-size:.92rem">Autótrofos:</p>
-        <ul style="font-size:.87rem;color:var(--text-dim);line-height:1.75">
-          <li>Fabrican su propio alimento usando energía del sol (fotosíntesis) o química (quimiosíntesis)</li>
-          <li>Ejemplos: plantas, algas, cianobacterias</li>
-          <li><strong>Base de todos los ecosistemas:</strong> sin ellos no hay energía disponible para los heterótrofos</li>
-          <li>También llamados "productores"</li>
-        </ul>
-      </div>
-      <div>
-        <p style="font-weight:900;color:var(--text);margin-bottom:8px;font-size:.92rem">Heterótrofos:</p>
-        <ul style="font-size:.87rem;color:var(--text-dim);line-height:1.75">
-          <li>Obtienen energía consumiendo otros organismos</li>
-          <li>Ejemplos: animales, hongos, mayoría de bacterias</li>
-          <li>También llamados "consumidores" o "descomponedores"</li>
-          <li>Dependen directa o indirectamente de los autótrofos</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  
   <div class="grid-2">
     <div class="card" style="border-left:4px solid var(--c-fot)">
       <p class="card-title fot">☀️ Fotosíntesis</p>
@@ -2307,7 +1969,7 @@ body {
 <div style="font-family:'Fredoka One',cursive;font-size:19px;color:#34d399;text-align:center;margin-bottom:6px">🌿 Fotosíntesis en el cloroplasto</div>
 <div style="font-size:13px;color:#86efac;text-align:center;margin-bottom:16px">CO₂ + H₂O + Luz → Glucosa + O₂</div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div data-no-carousel="1" class="mob-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
 
 <!-- Fase lumínica -->
 <div style="background:#0a2210;border-radius:12px;padding:14px;border:2px solid #34d399">
@@ -2365,19 +2027,7 @@ body {
   <div style="font-size:12px;color:#6db892;margin-top:6px">El oxígeno que respiramos proviene de la fotólisis del agua en los tilacoides ⭐</div>
 </div>
 </div>
-      <p style="margin-bottom:8px;font-size:.9rem;color:var(--text-dim)"><strong style="color:var(--text)">Ecuación:</strong> CO₂ + H₂O + luz → glucosa + O₂</p>
-      <p style="margin-bottom:6px;font-size:.9rem;font-weight:800;color:var(--text)">Fase lumínica (tilacoides):</p>
-      <ul style="font-size:.87rem;color:var(--text-dim);line-height:1.7">
-        <li>Clorofila capta luz</li>
-        <li><strong>Fotólisis del agua:</strong> H₂O → O₂ + H⁺ + e⁻</li>
-        <li>⚠️ <strong>El O₂ liberado viene del agua, NO del CO₂</strong></li>
-        <li>Se producen ATP y NADPH</li>
-      </ul>
-      <p style="margin-top:10px;margin-bottom:6px;font-size:.9rem;font-weight:800;color:var(--text)">Ciclo de Calvin (estroma):</p>
-      <ul style="font-size:.87rem;color:var(--text-dim);line-height:1.7">
-        <li>Fijación de CO₂</li>
-        <li>Usa ATP y NADPH para producir glucosa</li>
-      </ul>
+
     </div>
     <div class="card" style="border-left:4px solid var(--teal)">
       <p class="card-title fot">📊 Variables que afectan la fotosíntesis</p>
@@ -2388,7 +2038,7 @@ body {
 <!-- Gráfico 1: Luz -->
 <div style="background:#0a2210;border-radius:12px;padding:14px;border:1.5px solid #4ade80">
   <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#4ade80;margin-bottom:10px">☀️ Variable: Intensidad lumínica</div>
-  <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center">
+  <div data-no-carousel="1" class="mob-stack" style="display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center">
     <svg viewBox="0 0 140 110" width="100%">
       <line x1="20" y1="95" x2="20" y2="15" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
       <line x1="20" y1="95" x2="128" y2="95" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
@@ -2409,7 +2059,7 @@ body {
 <!-- Gráfico 2: CO2 -->
 <div style="background:#0a1a2c;border-radius:12px;padding:14px;border:1.5px solid #38bdf8">
   <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#38bdf8;margin-bottom:10px">💨 Variable: Concentración de CO₂</div>
-  <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center">
+  <div data-no-carousel="1" class="mob-stack" style="display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center">
     <svg viewBox="0 0 140 110" width="100%">
       <line x1="20" y1="95" x2="20" y2="15" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
       <line x1="20" y1="95" x2="128" y2="95" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
@@ -2429,7 +2079,7 @@ body {
 <!-- Gráfico 3: Temperatura -->
 <div style="background:#1a0808;border-radius:12px;padding:14px;border:1.5px solid #f87171">
   <div style="font-family:'Fredoka One',cursive;font-size:16px;color:#f87171;margin-bottom:10px">🌡️ Variable: Temperatura</div>
-  <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center">
+  <div data-no-carousel="1" class="mob-stack" style="display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:center">
     <svg viewBox="0 0 140 110" width="100%">
       <line x1="20" y1="95" x2="20" y2="15" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
       <line x1="20" y1="95" x2="128" y2="95" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
@@ -2526,7 +2176,7 @@ body {
       <div style="background:#071812;border-radius:12px;padding:18px 16px;margin:12px 0;font-family:'Nunito',sans-serif">
 <div style="font-family:'Fredoka One',cursive;font-size:19px;color:#34d399;text-align:center;margin-bottom:16px">☀️ Flujo de energía en el ecosistema</div>
 
-<div style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center">
+<div data-no-carousel="1" class="mob-stack" style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center">
 
 <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
   <!-- Nivel 1 Productores (más ancho) -->
@@ -2700,17 +2350,9 @@ body {
     </div>
     <div class="paes-fb" id="qfot-fb"></div>
   </div>
-  <div class="paes-box">
-    <div class="paes-tag fot">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología · Forma 153 · Pregunta 77</div>
-    <div class="paes-ctx">Con el propósito de investigar procesos en vegetales, se situó una planta en condiciones ambientales óptimas durante una semana y se registró su tasa fotosintética. Luego, se envolvió el follaje en una <strong>bolsa transparente e impermeable</strong> con un poco de aire en su interior. Tras una semana, se registró nuevamente la tasa fotosintética.</div>
-    <p class="paes-q">Al comparar ambas condiciones, ¿qué opción explica correctamente lo que pudo ocurrir con la <strong>tasa fotosintética de la planta con bolsa</strong> respecto de la condición óptima?</p>
-    <div class="paes-opts" id="qfot2">
-      <div class="paes-opt" onclick="ans('qfot2','A')"><div class="ol">A</div><div class="ot">Disminuyó, porque hubo una reducción de la concentración de CO₂ al interior de la bolsa.</div></div>
-      <div class="paes-opt" onclick="ans('qfot2','B')"><div class="ol">B</div><div class="ot">Aumentó, porque hubo incremento de la concentración de O₂ y vapor de agua en la bolsa.</div></div>
-      <div class="paes-opt" onclick="ans('qfot2','C')"><div class="ol">C</div><div class="ot">Disminuyó, porque la planta necesitaba más horas de luz por día para realizar fotosíntesis.</div></div>
-      <div class="paes-opt" onclick="ans('qfot2','D')"><div class="ol">D</div><div class="ot">Aumentó, porque la bolsa generó una mejora de la disponibilidad de agua para la fotosíntesis.</div></div>
-    </div>
-    <div class="paes-fb" id="qfot2-fb"></div>
+  <div class="paes-ph">
+    <div class="paes-ph-tag">📄 Pregunta real · PAES diciembre 2024 (Admisión 2025) · Biología Módulo Común · Forma 153</div>
+    <div class="paes-ph-body"><strong>⚠️ Insertar aquí la pregunta real de PAES diciembre 2024 (Admisión 2025) sobre Fotosíntesis o Respiración Celular</strong><br>Verificar enunciado, alternativas y respuesta correcta contra el clavijero oficial (Forma 153).<br><span style="font-size:.77rem;opacity:.6">Pendiente — requiere acceso al PDF de la prueba original</span></div>
   </div>
   <div class="paes-box">
     <div class="ai-tag">🤖 Pregunta de práctica — elaborada para esta plataforma</div>
@@ -2757,13 +2399,13 @@ body {
       <button id="start-btn" onclick="startEnsayo()" style="padding:8px 20px;background:var(--verde);color:#071812;border:none;border-radius:50px;font-family:'Fredoka One',cursive;font-size:.95rem;cursor:pointer">▶ Iniciar ensayo</button>
     </div>
   </div>
-  <div id="ensayo-qs" style="opacity:.4;pointer-events:none"></div>
-  <button class="submit-btn" id="submit-btn" onclick="submitEnsayo()" disabled>✅ Terminar y ver resultados</button>
+  <div id="ensayo-qs" style="display:none"></div>
+  <button class="submit-btn" id="submit-btn" onclick="submitEnsayo()" disabled style="display:none">✅ Terminar y ver resultados</button>
   <div id="ensayo-results"></div>
 </div>
 
 </div><!-- /container -->
-
+<button class="audio-btn" id="audio-btn" onclick="toggleAudio()" title="Escuchar esta sección">🔊</button>
 <div class="linear-nav">
   <button class="lnav-btn" id="lnav-prev" onclick="linNav(-1)">← Anterior</button>
   <div class="lnav-center" id="lnav-label">Inicio</div>
@@ -2785,7 +2427,7 @@ function showSec(id,idx,btn){
   updateLinNav();
   document.getElementById("prog").style.width=Math.round(((idx+1)/SECS.length)*100)+"%";
   window.scrollTo({top:0,behavior:"smooth"});
-  // audio integrado via MP3 cuando estén disponibles las rutas
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();document.getElementById("audio-btn").classList.remove("playing");}
 }
 function linNav(d){
   var n=Math.max(0,Math.min(SECS.length-1,curSec+d));
@@ -2801,36 +2443,6 @@ updateLinNav();
 
 // ═══ FEEDBACK POR ALTERNATIVA ═══
 var QA={
-  "qcel2":{"c":"D","fb":{
-    "A":"Incorrecto. El RE liso sintetiza lípidos y hormonas esteroideas, no proteínas. Los lisosomas se encargan de la digestión celular.",
-    "B":"Incorrecto. El RE liso no participa en síntesis de proteínas. Las mitocondrias producen energía (ATP), no proteínas.",
-    "C":"Incorrecto. El RE rugoso sí participa en síntesis de proteínas, pero los peroxisomas degradan ácidos grasos y peróxidos; no están en la ruta de síntesis y secreción proteica.",
-    "D":"✅ Correcto. El RE rugoso (con ribosomas adosados) sintetiza las proteínas, y el complejo de Golgi las modifica, empaqueta y dirige hacia su destino. El parásito aprovecha esta vía para producir sus propias proteínas."
-  }},
-  "qrep2":{"c":"A","fb":{
-    "A":"✅ Correcto. Los ciclos amenorreicos anovulatorios (sin ovulación) se asocian a niveles bajos de FSH y LH, lo que impide el desarrollo y la maduración normal de los folículos ováricos.",
-    "B":"Incorrecto. Sin ovulación no se forma el cuerpo lúteo, por lo tanto no habría cuerpos lúteos vacíos en los ovarios.",
-    "C":"Incorrecto. Al contrario: los ciclos son anovulatorios, es decir, sin liberación de ovocitos; la cantidad de ovocitos liberados sería menor, no mayor.",
-    "D":"Incorrecto. La amenorrea implica ausencia de menstruación, no ciclos de sangrado más cortos."
-  }},
-  "qcc2":{"c":"A","fb":{
-    "A":"✅ Correcto. Las moléculas precursoras de ADN se incorporan durante la fase S (síntesis), que es cuando ocurre la replicación del ADN. Las células fluorescentes son las que estaban replicando su material genético en ese momento.",
-    "B":"Incorrecto. En G2 la replicación ya terminó; la célula se prepara para dividirse pero no incorpora nuevas moléculas precursoras.",
-    "C":"Incorrecto. En anafase los cromosomas se están separando hacia los polos; no hay síntesis de ADN.",
-    "D":"Incorrecto. En metafase los cromosomas están alineados en el ecuador de la célula; no hay incorporación de precursores de ADN."
-  }},
-  "qevo2":{"c":"B","fb":{
-    "A":"Incorrecto. La diversidad de razas actuales de perros es consecuencia de siglos de selección artificial; no corresponde a la premisa de variabilidad (diferencias individuales en la población original que permitieron la selección).",
-    "B":"✅ Correcto. La herencia establece que los rasgos de los progenitores se transmiten a la descendencia. En la domesticación, la docilidad seleccionada se heredó generación tras generación, dando origen a Canis familiaris.",
-    "C":"Incorrecto. La sobrevivencia diferencial se refiere a que individuos más adaptados sobreviven y se reproducen más. Vivir bajo cuidado humano no equivale a una ventaja adaptativa en términos evolutivos.",
-    "D":"Incorrecto. Las presiones selectivas son factores ambientales que favorecen o desfavorecen ciertos rasgos. Los parásitos son una presión negativa para los perros, no la que guió la domesticación."
-  }},
-  "qfot2":{"c":"A","fb":{
-    "A":"✅ Correcto. Al estar en una bolsa impermeable, la planta continúa fijando CO₂ mediante el Ciclo de Calvin. Como el CO₂ no se repone desde el exterior, su concentración al interior de la bolsa disminuye progresivamente, limitando la fotosíntesis.",
-    "B":"Incorrecto. El aumento de O₂ no estimula la fotosíntesis; de hecho, puede inhibirla. El vapor de agua tampoco es el factor limitante en condiciones inicialmente óptimas.",
-    "C":"Incorrecto. La bolsa es transparente, por lo que la luz sigue disponible en la misma cantidad que antes.",
-    "D":"Incorrecto. Una bolsa impermeable no mejora el acceso al agua. Además, en condiciones óptimas el agua habitualmente no es el factor limitante de la fotosíntesis."
-  }},
   "qcel":{c:"A",fb:{
     A:"✅ Correcto. El flagelo bacteriano rota como hélice para el movimiento. Es exactamente la estructura descrita para el nanodispositivo.",
     B:"Incorrecto. La cápsula es una cubierta externa para adhesión y protección, pero no rota.",
@@ -2957,24 +2569,9 @@ var QA={
     C:"✅ Correcto. La fotólisis del agua usa la energía lumínica para romper moléculas de H₂O, liberando O₂, protones (H⁺) y electrones que se usan para producir ATP y NADPH.",
     D:"Incorrecto. El NADPH dona electrones para producir glucosa en el Ciclo de Calvin (estroma), no en los tilacoides donde ocurre la fotólisis."
   }},
-  "qsn2":{c:"B",fb:{
-    A:"Incorrecto. Si los canales de Na⁺ del axón estuvieran bloqueados, el potencial de acción no se propagaría. El enunciado indica que los potenciales de acción sí llegan al botón sináptico con normalidad.",
-    B:"✅ Correcto. La toxina actúa dentro del botón sináptico sin afectar receptores postsinápticos ni la conducción axónica. La única explicación coherente es que bloquea la fusión de vesículas sinápticas → no se libera neurotransmisor → no hay señal para el músculo. Este mecanismo es similar al de la toxina botulínica.",
-    C:"Incorrecto. El enunciado confirma explícitamente que los receptores postsinápticos del músculo están intactos.",
-    D:"Incorrecto. La recaptación excesiva podría reducir la señal, pero ocurre después de que el neurotransmisor ya fue liberado. Aquí el problema es anterior a la liberación."
-  }},
-  "qits_real":{c:"A",fb:{
-    A:"✅ Correcto. La ligadura de oviductos es un método quirúrgico permanente que obstruye las trompas. No usa hormonas (no altera ciclo menstrual ni hormonal), tiene efectividad >99% y no protege contra ITS: al ser una barrera física para el paso de espermatozoides, no impide el contacto con virus o bacterias. Fuente: PAES Invierno 2024, Forma 151, pregunta 66.",
-    B:"Incorrecto. El implante subdérmico libera progestina de manera continua, lo que sí modifica los niveles hormonales y puede alterar el ciclo menstrual.",
-    C:"Incorrecto. El condón femenino SÍ protege contra las ITS al crear una barrera física en la vagina que impide el contacto con fluidos corporales.",
-    D:"Incorrecto. El anillo vaginal libera estrógeno y progestina de manera sostenida, modificando los patrones hormonales y menstruales."
-  }},
-  "qits_ia2":{c:"C",fb:{
-    A:"Incorrecto. La clamidia no genera inmunidad permanente. Una persona puede reinfectarse con Chlamydia trachomatis después del tratamiento.",
-    B:"Incorrecto. La clamidia es causada por una bacteria, no un virus. Las infecciones bacterianas no se transforman en virales. Confundir ambos tipos es un error conceptual frecuente.",
-    C:"✅ Correcto. La clamidia no tratada puede causar enfermedad inflamatoria pélvica (EIP) en mujeres, que daña las trompas de Falopio y puede producir infertilidad o embarazo ectópico. En hombres puede generar epididimitis. La asintomatología frecuente es especialmente peligrosa porque el daño avanza sin que la persona lo sepa.",
-    D:"Incorrecto. La clamidia raramente se resuelve espontáneamente y produce daño tisular silencioso. La ausencia de síntomas no equivale a ausencia de daño."
-  }}
+  "qsn2":{c:"B",fb:{A:"Incorrecto. Si los canales de Na⁺ estuvieran bloqueados el potencial de acción no llegaría. El enunciado indica que sí llega.",B:"✅ Correcto. La toxina actúa dentro del botón sináptico sin afectar receptores. Bloquea la fusión de vesículas → no se libera neurotransmisor → no hay contracción.",C:"Incorrecto. El enunciado confirma que los receptores postsinápticos están intactos.",D:"Incorrecto. La recaptación ocurre después de la liberación; aquí el problema es anterior."}},
+  "qits_real":{c:"A",fb:{A:"✅ Correcto. La ligadura de oviductos es quirúrgica y permanente: no usa hormonas (no altera ciclo), >99% efectividad, y no protege contra ITS. Fuente: PAES Invierno 2024, Forma 151, pregunta 66.",B:"Incorrecto. El implante subdérmico libera progestina → modifica patrones hormonales.",C:"Incorrecto. El condón femenino SÍ protege contra ITS.",D:"Incorrecto. El anillo vaginal libera estrógeno y progestina → modifica ciclo hormonal."}},
+  "qits_ia2":{c:"C",fb:{A:"Incorrecto. La clamidia no genera inmunidad permanente; se puede reinfectar.",B:"Incorrecto. La clamidia es bacteria, no virus; no se convierte en infección viral.",C:"✅ Correcto. La clamidia no tratada puede causar enfermedad inflamatoria pélvica → daño en trompas → infertilidad. La asintomatología hace que el daño avance silenciosamente.",D:"Incorrecto. La clamidia raramente se resuelve sola y produce daño tisular silencioso."}}
 };
 
 function ans(qid,opt){
@@ -3093,9 +2690,11 @@ function startEnsayo(){
   ensayoStarted=true;
   document.getElementById("start-btn").style.display="none";
   document.getElementById("timer-status").textContent="¡En marcha! Responde con calma.";
-  document.getElementById("ensayo-qs").style.opacity="1";
-  document.getElementById("ensayo-qs").style.pointerEvents="auto";
-  document.getElementById("submit-btn").disabled=false;
+  var qs=document.getElementById("ensayo-qs"); qs.style.display="block"; qs.style.opacity="1"; qs.style.pointerEvents="auto";
+  var sb=document.getElementById("submit-btn"); sb.style.display="block"; sb.disabled=false;
+  var tb=document.querySelector(".timer-box");
+  if(tb){tb.style.position="sticky";tb.style.top="8px";tb.style.zIndex="155";tb.style.background="rgba(7,24,18,.97)";tb.style.backdropFilter="blur(8px)";tb.style.borderRadius="14px";}
+  var es=document.getElementById("ensayo"); if(es) es.style.paddingBottom="140px";
   timerInterval=setInterval(function(){
     timeLeft--;
     var m=Math.floor(timeLeft/60),s=timeLeft%60;
@@ -3156,213 +2755,97 @@ function submitEnsayo(){
   res.scrollIntoView({behavior:"smooth"});
 }
 
-// Audio: sin TTS (se integrará audio MP3 cuando estén disponibles las rutas)
+// ═══ AUDIO TTS ═══
+var SCRIPTS={
+  "portada":"Bienvenida a la Unidad Uno de Biología Básica. Esta unidad cubre los contenidos de Biología de las primeras 18 preguntas del Módulo Común de la PAES Ciencias. Mira la tabla de peso de cada tema: La Célula, el Ciclo Celular y Fotosíntesis concentran casi la mitad de las preguntas. Si los dominas bien, tienes una gran ventaja. Recuerda que cada pregunta combina contenido con habilidad científica, así que todo lo que aprendiste en la Unidad Cero lo vas a usar aquí.",
+  "celula":"La célula es la unidad básica de la vida. Existen dos grandes tipos: las procariontes, como las bacterias, que no tienen núcleo definido ni organelos membranosos; y las eucariontes, que sí tienen núcleo verdadero y organelos. Las bacterias tienen estructuras propias: el flagelo que les permite moverse rotando como hélice, y la cápsula que les ayuda a adherirse a superficies. Entre los organelos eucariontes más importantes: la mitocondria produce energía en forma de ATP; el aparato de Golgi modifica y distribuye proteínas como un sistema postal; el ribosoma sintetiza proteínas y es el único organelo presente tanto en procariontes como en eucariontes; y el cloroplasto realiza la fotosíntesis en células vegetales.",
+  "sn":"El sistema nervioso funciona gracias a las neuronas. Cada neurona tiene dendritas que reciben señales, soma que las integra, axón que transmite el impulso, vaina de mielina que acelera la conducción, y botón sináptico que libera neurotransmisores. La sinapsis química: el impulso llega al botón, se liberan neurotransmisores al espacio sináptico, y estos activan receptores en la neurona siguiente. La cafeína bloquea receptores de adenosina. El alcohol deprime el sistema nervioso central. Nuevo en el temario 2027: el arco reflejo simple. Es la respuesta más rápida porque no pasa por el cerebro. El centro integrador está en la médula espinal: receptor, neurona sensorial, médula, neurona motora, músculo efector. También nuevo: los adolescentes necesitan entre 7 y 9 horas de sueño. El estrés crónico daña el sistema nervioso. Usa casco y cinturón para prevenir traumatismos.",
+  "rep":"La reproducción humana implica la unión del ovocito y el espermatozoide. El ovocito tiene corona radiada y zona pelúcida. El espermatozoide tiene acrosoma con enzimas que disuelven la zona pelúcida, y mitocondrias en la pieza media. La fecundación ocurre en las trompas: el espermatozoide perfora la zona pelúcida, ocurre el bloqueo de polispermia y se forma el cigoto. El ciclo ovárico dura 28 días: la FSH estimula el folículo, el pico de LH causa la ovulación en el día 14, la progesterona mantiene el endometrio en la fase lútea. Nuevo en el temario 2027: los sistemas reproductores. Los ovarios producen ovocitos y hormonas; las trompas son el lugar de la fecundación; los testículos producen espermatozoides y testosterona; el epidídimo es donde maduran. También nuevo: la sexualidad tiene cuatro dimensiones, biológica, afectiva, psicológica y social.",
+  "its":"Los métodos anticonceptivos se clasifican en naturales, de barrera, hormonales, quirúrgicos y químicos. El preservativo es el único que también previene las infecciones de transmisión sexual. El espermicida altera el medio químico para inmovilizar o destruir espermatozoides. En las ITS: el VIH y el herpes son causados por virus. La gonorrea es causada por la bacteria Neisseria gonorrhoeae. La clamidia es causada por Chlamydia trachomatis y es frecuentemente asintomática, por lo que puede causar infertilidad si no se trata. La distinción virus versus bacteria determina el tratamiento: las bacterianas se tratan con antibióticos.",
+  "cc":"El ciclo celular tiene tres fases de interfase: G1 de crecimiento, S de síntesis donde se replica el ADN, y G2 de preparación. Luego viene la mitosis produciendo dos células hijas idénticas. Nuevo en el temario 2027: los puntos de control. El punto entre G1 y S revisa que el ADN esté íntegro. El punto entre G2 y M revisa que la replicación fue correcta. El punto en metafase revisa que los cromosomas estén bien alineados. Cuando estos puntos fallan por mutaciones, la célula se divide sin control, lo que puede derivar en cáncer. Respecto a la compactación del ADN: en interfase está como cromatina accesible; en metafase alcanza máxima condensación, lo que se refleja en máxima señal en experimentos de fluorescencia.",
+  "evo":"La evolución biológica se sustenta en cuatro evidencias: anatomía comparada, embriología, registro fósil y biología molecular. Los estratos más profundos contienen organismos más antiguos. La selección natural de Darwin: existe variación natural, el ambiente favorece a algunos individuos, los más adaptados se reproducen más. Lamarck estaba equivocado: los organismos no se adaptan durante su vida y transmiten esos cambios. Nuevo en el temario 2027: la manipulación genética. Las bacterias producen insulina humana para tratar la diabetes. Hay cultivos transgénicos resistentes a plagas. Enzimas en detergentes que limpian mejor a baja temperatura. Y fibras de alto rendimiento para la industria textil.",
+  "fot":"La fotosíntesis convierte energía lumínica en energía química. Nuevo en el temario 2027: la distinción entre autótrofos y heterótrofos. Los autótrofos, como plantas y algas, fabrican su propio alimento capturando luz. Los heterótrofos dependen de consumir otros organismos. Sin autótrofos no hay energía disponible para ninguna cadena alimentaria. La fotosíntesis ocurre en el cloroplasto. En la fase lumínica, en los tilacoides, se produce la fotólisis del agua: el oxígeno que liberan las plantas viene del agua, no del CO₂. En el Ciclo de Calvin, en el estroma, se fija el CO₂ para producir glucosa. Tres factores afectan la fotosíntesis: luz, CO₂ y temperatura. Con temperatura muy alta las enzimas se desnaturalizan y la fotosíntesis cae a cero. Nuevo en el temario 2027: el reciclaje del carbono y el oxígeno. La fotosíntesis fija CO₂ y libera O₂. La respiración consume O₂ y libera CO₂. Juntas mantienen el equilibrio de gases en la atmósfera.",
+  "ensayo":"Has llegado al Mini Ensayo cronometrado. Tendrás quince minutos para responder diez preguntas reales del PAES Invierno 2025 (Admisión 2026). Al terminar verás tu puntaje total y el resultado por tema, para que sepas exactamente qué reforzar. Haz clic en Iniciar cuando estés lista."
+};
+
+function toggleAudio(){
+  var btn=document.getElementById("audio-btn");
+  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();btn.textContent="🔊";btn.classList.remove("playing");return;}
+  var text=SCRIPTS[SECS[curSec]];
+  if(!text)return;
+  var utter=new SpeechSynthesisUtterance(text);
+  utter.lang="es-CL";utter.rate=0.88;utter.pitch=1.0;
+  var voices=window.speechSynthesis.getVoices();
+  var esVoice=voices.find(function(v){return v.lang.startsWith("es");});
+  if(esVoice)utter.voice=esVoice;
+  utter.onend=function(){btn.textContent="🔊";btn.classList.remove("playing");};
+  window.speechSynthesis.speak(utter);
+  btn.textContent="⏹️";btn.classList.add("playing");
+}
+if(window.speechSynthesis.onvoiceschanged!==undefined){window.speechSynthesis.onvoiceschanged=function(){};}
 </script>
 
 <script>
-// ═══ ADAPTACIÓN MÓVIL ═══
 (function(){
-  var BP = 700; // breakpoint mobile
-
-  function wrapSVGs(){
-    document.querySelectorAll('.section svg, .card svg').forEach(function(svg){
-      // Saltar SVGs pequeños (íconos, decorativos)
-      var vb = svg.getAttribute('viewBox') || '';
-      var parts = vb.split(/\s+/);
-      var vbW = parseFloat(parts[2] || 0);
-      if(vbW < 300) return;
-      // No doble-wrap
-      if(svg.parentNode && svg.parentNode.classList.contains('svg-scroll')) return;
-      var wrap = document.createElement('div');
-      wrap.className = 'svg-scroll';
-      svg.parentNode.insertBefore(wrap, svg);
-      wrap.appendChild(svg);
-    });
-  }
-
-  function applyMobile(){
-    var mobile = window.innerWidth <= BP;
-
-    if(mobile){
-      // Convertir grids inline de 2+ columnas → 1 columna
-      document.querySelectorAll('[style]').forEach(function(el){
-        var cols = el.style.gridTemplateColumns;
-        if(!cols) return;
-        // Si tiene más de 1 columna
-        if(cols.match(/1fr\s+1fr|repeat\([2-9]/) ||
-           cols.match(/auto.*1fr|1fr.*auto/) ){
-          el.classList.add('mob-1col');
-        }
-      });
-
-      // Convertir layouts de pasos horizontales → vertical
-      // (detectar: flex row con múltiples hijos tipo "paso" con texto y flecha →)
-      document.querySelectorAll('[style*="display:flex"], [style*="display: flex"]').forEach(function(el){
-        if(el.style.flexDirection === 'column') return;
-        // Solo si los hijos de texto incluyen flechas (layout de pasos)
-        var arrows = el.querySelectorAll('div');
-        var hasArrow = false;
-        arrows.forEach(function(ch){
-          if(ch.textContent.trim() === '→') hasArrow = true;
-        });
-        if(hasArrow){
-          el.classList.add('mob-vert');
-          // Marcar los elementos de flecha para ocultarlos
-          el.querySelectorAll('div').forEach(function(ch){
-            if(ch.textContent.trim() === '→') ch.classList.add('mob-arrow');
-          });
-        }
-      });
-
-    } else {
-      // Revertir en desktop
-      document.querySelectorAll('.mob-1col').forEach(function(el){
-        el.classList.remove('mob-1col');
-      });
-      document.querySelectorAll('.mob-vert').forEach(function(el){
-        el.classList.remove('mob-vert');
-      });
-    }
-  }
-
-  function init(){
-    wrapSVGs();     // Los SVGs se wrappean siempre (el CSS sólo activa el scroll en narrow)
-    applyMobile();
-  }
-
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-
-  // Re-aplicar al cambiar tamaño de ventana
-  var resizeTimer;
-  window.addEventListener('resize', function(){
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(applyMobile, 120);
-  });
-})();
-</script>
-
-
-<script>
-/* ═══ MÓVIL: SVGs, carruseles y pasos verticales ═══ */
-(function(){
-  var BP = 680;
-
-  /* 1 ── Envolver SVGs grandes en contenedor con scroll local */
+  var BP=680;
   function wrapSVGs(){
     document.querySelectorAll('svg[viewBox]').forEach(function(svg){
-      var vb = (svg.getAttribute('viewBox')||'').split(/\s+/);
-      var w  = parseFloat(vb[2]||0);
-      if(w < 280) return;                              // SVGs pequeños: saltar
-      if(svg.parentNode.classList.contains('svg-wrap')) return; // ya wrapeado
-      var wrap = document.createElement('div');
-      wrap.className = 'svg-wrap';
-      svg.parentNode.insertBefore(wrap, svg);
-      wrap.appendChild(svg);
+      var vb=(svg.getAttribute('viewBox')||'').split(/\s+/);
+      if(parseFloat(vb[2]||0)<400) return;
+      if(svg.parentNode&&svg.parentNode.classList.contains('svg-wrap')) return;
+      var w=document.createElement('div'); w.className='svg-wrap';
+      svg.parentNode.insertBefore(w,svg); w.appendChild(svg);
     });
   }
-
-  /* 2 ── Convertir grids de 2 columnas en carrusel (solo móvil) */
   function makeCarousels(){
-    if(window.innerWidth > BP) return;
-
+    if(window.innerWidth>BP) return;
     document.querySelectorAll('[style]').forEach(function(el){
-      /* Solo grids de exactamente 2 columnas "1fr 1fr" o "repeat(2,..." */
-      var cols = el.style.gridTemplateColumns || '';
+      var cols=el.style.gridTemplateColumns||'';
       if(!cols.match(/^1fr\s+1fr$|^repeat\(\s*2/)) return;
-
-      /* Necesita al menos 2 hijos con algo de altura */
-      var kids = Array.from(el.children).filter(function(c){ return c.offsetHeight > 60; });
-      if(kids.length < 2) return;
-      if(el.classList.contains('mob-carousel')) return; // ya hecho
-
+      if(el.dataset.noCarousel) return;
+      if(el.classList.contains('mob-carousel')) return;
+      var kids=Array.from(el.children);
+      if(kids.length<2) return;
       el.classList.add('mob-carousel');
-      el.style.gridTemplateColumns = '';   // quitar el grid inline
-
-      /* Indicador de puntos */
-      var hint = document.createElement('p');
-      hint.className = 'mob-hint';
-      hint.textContent = '← desliza para ver más →';
-      el.parentNode.insertBefore(hint, el.nextSibling);
-
-      var dotsRow = document.createElement('div');
-      dotsRow.className = 'mob-dots';
-      kids.forEach(function(_, i){
-        var d = document.createElement('div');
-        d.className = 'mob-dot' + (i===0?' active':'');
-        d.addEventListener('click', function(){
-          el.scrollTo({left: i * el.offsetWidth, behavior:'smooth'});
-        });
+      el.style.gridTemplateColumns='';
+      var hint=document.createElement('p'); hint.className='mob-hint'; hint.textContent='← desliza para ver más →';
+      el.parentNode.insertBefore(hint,el.nextSibling);
+      var dotsRow=document.createElement('div'); dotsRow.className='mob-dots';
+      kids.forEach(function(_,i){
+        var d=document.createElement('div'); d.className='mob-dot'+(i===0?' active':'');
+        d.addEventListener('click',function(){el.scrollTo({left:i*el.offsetWidth,behavior:'smooth'});});
         dotsRow.appendChild(d);
       });
-      el.parentNode.insertBefore(dotsRow, hint.nextSibling);
-
-      el.addEventListener('scroll', function(){
-        var idx = Math.round(el.scrollLeft / (el.offsetWidth || 1));
-        dotsRow.querySelectorAll('.mob-dot').forEach(function(d,i){
-          d.classList.toggle('active', i===idx);
-        });
+      el.parentNode.insertBefore(dotsRow,hint.nextSibling);
+      el.addEventListener('scroll',function(){
+        var idx=Math.round(el.scrollLeft/(el.offsetWidth||1));
+        dotsRow.querySelectorAll('.mob-dot').forEach(function(d,i){d.classList.toggle('active',i===idx);});
       });
     });
   }
-
-  /* 3 ── Convertir layouts de pasos horizontales (con →) en verticales */
   function verticalSteps(){
-    if(window.innerWidth > BP) return;
-
+    if(window.innerWidth>BP) return;
     document.querySelectorAll('[style]').forEach(function(el){
-      var s = el.getAttribute('style')||'';
-      if(!s.includes('display:flex') && !s.includes('display: flex')) return;
-      if(el.style.flexDirection === 'column') return;
+      var s=el.getAttribute('style')||'';
+      if(!s.includes('display:flex')&&!s.includes('display: flex')) return;
+      if(el.style.flexDirection==='column') return;
       if(el.classList.contains('mob-vert')) return;
-
-      /* Detectar: tiene hijos que son solo "→" */
-      var arrowKids = Array.from(el.children).filter(function(c){
-        return c.textContent.trim() === '→';
-      });
-      if(arrowKids.length === 0) return;
-
+      var arrowKids=Array.from(el.children).filter(function(c){return c.textContent.trim()==='→';});
+      if(arrowKids.length===0) return;
       el.classList.add('mob-vert');
-      arrowKids.forEach(function(a){ a.classList.add('step-arrow'); });
+      arrowKids.forEach(function(a){a.classList.add('step-arrow');});
     });
   }
-
-  /* 4 ── Grids de 3-5 columnas → 1 columna apilada */
   function stackMultiCol(){
-    if(window.innerWidth > BP) return;
-
+    if(window.innerWidth>BP) return;
     document.querySelectorAll('[style]').forEach(function(el){
-      var cols = el.style.gridTemplateColumns || '';
-      /* 3, 4 o 5 columnas */
-      if(cols.match(/repeat\(\s*[3-9]/) ||
-         cols.match(/1fr\s+1fr\s+1fr/) ||
-         cols.match(/repeat\(\s*[3-9]/)){
-        el.classList.add('mob-stack');
-      }
+      var cols=el.style.gridTemplateColumns||'';
+      if(cols.match(/repeat\(\s*[3-9]/)||cols.match(/1fr\s+1fr\s+1fr/)||cols.match(/1fr\s+auto\s+1fr/)) el.classList.add('mob-stack');
     });
   }
-
-  /* ── Inicializar ── */
-  function init(){
-    wrapSVGs();       // siempre (el CSS activa el scroll solo si el SVG es ancho)
-    makeCarousels();
-    verticalSteps();
-    stackMultiCol();
-  }
-
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-
-  /* Re-aplicar en cambio de orientación */
-  window.addEventListener('orientationchange', function(){
-    setTimeout(init, 300);
-  });
+  function init(){wrapSVGs();makeCarousels();verticalSteps();stackMultiCol();}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+  window.addEventListener('orientationchange',function(){setTimeout(init,300);});
 })();
 </script>
 
